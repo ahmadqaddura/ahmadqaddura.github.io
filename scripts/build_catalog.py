@@ -5,6 +5,7 @@ and updates sitemap.xml from the files in cartoons/.
 Zero external dependencies (Python 3 standard library only).
 """
 
+import hashlib
 import html
 import json
 import os
@@ -278,6 +279,16 @@ def make_thumbnails(items):
         print("Pillow not installed: skipping thumbnail generation")
 
     THUMBS_DIR.mkdir(exist_ok=True)
+    # Git does not keep file modification times (a fresh checkout gives every
+    # file the same time), so a replaced cartoon is detected by its content:
+    # the manifest stores a fingerprint of the image each thumbnail was made from.
+    manifest_path = THUMBS_DIR / "sources.json"
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        manifest = {}
+    settings = f"{THUMB_WIDTH}:{THUMB_QUALITY}"
+    new_manifest = {}
     expected = set()
     for item in items:
         src = CARTOONS_DIR / item["name"]
@@ -285,7 +296,9 @@ def make_thumbnails(items):
         dst = THUMBS_DIR / thumb_name
         expected.add(thumb_name)
 
-        stale = not dst.exists() or dst.stat().st_mtime < src.stat().st_mtime
+        fingerprint = f"{hashlib.sha256(src.read_bytes()).hexdigest()}:{settings}"
+        stale = not dst.exists() or manifest.get(thumb_name) != fingerprint
+        made = False
         if Image is not None and stale:
             try:
                 with Image.open(src) as im:
@@ -294,8 +307,13 @@ def make_thumbnails(items):
                         new_h = round(im.height * THUMB_WIDTH / im.width)
                         im = im.resize((THUMB_WIDTH, new_h), Image.LANCZOS)
                     im.save(dst, "WEBP", quality=THUMB_QUALITY, method=6)
+                made = True
             except Exception as e:  # keep the build going on a bad file
                 print(f"Thumbnail failed for {src.name}: {e}")
+        if not stale or made:
+            new_manifest[thumb_name] = fingerprint
+        elif thumb_name in manifest:
+            new_manifest[thumb_name] = manifest[thumb_name]
 
         if dst.exists():
             item["thumb"] = f"thumbs/{quote(thumb_name)}"
@@ -305,6 +323,10 @@ def make_thumbnails(items):
     for existing in THUMBS_DIR.glob("*.webp"):
         if existing.name not in expected:
             existing.unlink()
+
+    manifest_path.write_text(
+        json.dumps(new_manifest, indent=0, sort_keys=True) + "\n", encoding="utf-8"
+    )
 
 
 def render_cartoon_page(items, idx: int, lang: str = "en") -> str:
