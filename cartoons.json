@@ -375,6 +375,554 @@
     "thumb": "thumbs/2026-11-07.webp"
   },
   {
+    "name": "2026-09-23.webp",
+    "base": "2026-09-23",
+    "slug": "2026-09-23",
+    "date": "2026-09-23",
+    "title": "ELECTRICITY BILL",
+    "tags": [
+      "Electricity_bill"
+    ],
+    "desc": "ELECTRICITY BILL\nCartoon: Ahmad Qaddura",
+    "image": "cartoons/2026-09-23.webp",
+    "page": "c/2026-09-23.html",
+    "width": 1500,
+    "height": 1061,
+    "title_ar": "فاتورة الكهرباء",
+    "tags_ar": [
+      "فاتورة_الكهرباء"
+    ],
+    "desc_ar": "فاتورة الكهرباء\nرسم: أحمد قدورة",
+    "thumb": "thumbs/2026-09-23.webp"
+  },
+  {
+    "name": "2026-06-28.webp",
+    "base": "2026-06-28",
+    "slug": "2026-06-28",
+    "date": "2026-06-28",
+    "title": "Sweden Democrats ‘’ Just air ‘’",
+    "tags": [
+      "Sweden_democrats",
+      "The_Sweden_Democrats"
+    ],
+    "desc": "",
+    "image": "cartoons/2026-06-28.webp",
+    "page": "c/2026-06-28.html",
+    "width": 1500,
+    "height": 1061,
+    "title_ar": "ديمقراطيو السويد «مجرد هواء»",
+    "tags_ar": [
+      "ديمقراطيو_السويد"
+    ],
+    "desc_ar": "",
+    "thumb": "thumbs/2026-06-28.webp"
+  },
+  {
+    "name": "2026-06-20.webp",
+    "base": "2026-06-20",
+    "slug": "2026-06-20",
+    "date": "2026-06-20",
+    "title": "Different Worlds",
+    "tags": [
+      "Gaza_Genocide",
+      "world"
+    ],
+    "desc": "Different Worlds\nCartoon: Ahmad Qaddura",
+    "image": "cartoons/2026-06-20.webp",
+    "page": "c/2026-06-20.html",
+    "width": 1500,
+    "height": 1061,
+    "title_ar": "عوالم مختلفة",
+    "tags_ar": [
+      "الإبادة_في_غزة",
+      "العالم"
+    ],
+    "desc_ar": "عوالم مختلفة\nرسم: أحمد قدورة",
+    "thumb": "thumbs/2026-06-20.webp"
+  },
+  {
+    "name": "2026-05-15.webp",
+    "base": "2026-05-15",
+    "slug": "2026-05-15",
+    "date": "2026-05-15",
+    "title": "I am from Gaza, therefore I am",
+    "tags": [
+      "Gaza_Genocide",
+      "Gaza"
+    ],
+    "desc": "I am from Gaza, therefore I am\nCartoon: Ahmad Qaddura",
+    "image": "cartoons/2026-05-15.webp",
+    "page": "c/2026-05-15.html",
+    "width": 1500,
+    "height": 1061,
+    "title_ar": "أنا من غزة، إذن أنا موجود",
+    "tags_ar": [
+      "الإبادة_في_غزة",
+      "غزة"
+    ],
+    "desc_ar": "أنا من غزة، إذن أنا موجود\nرسم: أحمد قدورة",
+    "thumb": "thumbs/2026-05-15.webp"
+  },
+  {
+    "name": "2026-05-07.webp",
+    "base": "2026-05-07",
+    "slug": "2026-05-07",
+    "date": "2026-05-07",
+    "title": "Step one: Leave the box.",
+    "tags": [
+      "world",
+      "change",
+      "Out_of_the_box"
+    ],
+    "desc": "How to change the world?",
+    "image": "cartoons/2026-05-07.webp",
+    "page": "c/2026-05-07.html",
+    "width": 1500,
+    "height": 1061,
+    "title_ar": "الخطوة الأولى: اخرج من الصندوق.",
+    "tags_ar": [
+      "العالم",
+      "التغيير",
+      "خارج_الصندوق"
+    ],
+    "desc_ar": "كيف تغيّر العالم؟",
+    "thumb": "thumbs/2026-05-07.webp"
+  },
+  {
+    "name": "2026-04-05.webp",
+    "base": "2026-04-05",
+    "slug": "2026-04-05",
+    "date": "2026-04-05",
+    "title": "",
+    "tags": [],
+    "desc": "",
+    "image": "cartoons/2026-04-05.webp",
+    "page": "c/2026-04-05.html",
+    "width": 1500,
+    "height": 1061,
+    "title_ar": "",
+    "tags_ar": [],
+    "desc_ar": "",
+    "thumb": "thumbs/2026-04-05.webp"
+  },
+  {
+    "name": "2026-04-04.webp",
+    "base": "2026-04-04",
+    "slug": "2026-04-04",
+    "date": "2026-04-04",
+    "title": "",
+    "tags": [],
+    "desc": "",
+    "image": "cartoons/2026-04-04.webp",
+    "page": "c/2026-04-04.html",
+    "width": 1500,
+    "height": 1061,
+    "title_ar": "",
+    "tags_ar": [],
+    "desc_ar": "",
+    "thumb": "thumbs/2026-04-04.webp"
+  },
+  {
+    "name": "2026-03-31.webp",
+    "base": "2026-03-31",
+    "slug": "2026-03-31",
+    "date": "2026-03-31",
+    "title": "",
+    "tags": [],
+    "desc": "",
+    "image": "cartoons/2026-03-31.webp",
+    "page": "c/2026-03-31.html",
+    "width": 1062,
+    "height": 1500,
+    "title_ar": "",
+    "tags_ar": [],
+    "desc_ar": "",
+    "thumb": "thumbs/2026-03-31.webp"
+  },
+  {
+    "name": "2026-03-26.webp",
+    "base": "2026-03-26",
+    "slug": "2026-03-26",
+    "date": "2026-03-26",
+    "title": "The occupation",
+    "tags": [
+      "Israeli_occupation"
+    ],
+    "desc": "The occupation",
+    "image": "cartoons/2026-03-26.webp",
+    "page": "c/2026-03-26.html",
+    "width": 1500,
+    "height": 1061,
+    "title_ar": "الاحتلال",
+    "tags_ar": [
+      "الاحتلال_الإسرائيلي"
+    ],
+    "desc_ar": "الاحتلال",
+    "thumb": "thumbs/2026-03-26.webp"
+  },
+  {
+    "name": "2026-03-24.webp",
+    "base": "2026-03-24",
+    "slug": "2026-03-24",
+    "date": "2026-03-24",
+    "title": "Checkmate",
+    "tags": [
+      "Donald_Trump"
+    ],
+    "desc": "Checkmate Donald Trump",
+    "image": "cartoons/2026-03-24.webp",
+    "page": "c/2026-03-24.html",
+    "width": 1500,
+    "height": 1061,
+    "title_ar": "كش ملك",
+    "tags_ar": [
+      "دونالد_ترامب"
+    ],
+    "desc_ar": "كش ملك يا دونالد ترامب",
+    "thumb": "thumbs/2026-03-24.webp"
+  },
+  {
+    "name": "2026-02-12.webp",
+    "base": "2026-02-12",
+    "slug": "2026-02-12",
+    "date": "2026-02-12",
+    "title": "",
+    "tags": [],
+    "desc": "",
+    "image": "cartoons/2026-02-12.webp",
+    "page": "c/2026-02-12.html",
+    "width": 1500,
+    "height": 1061,
+    "title_ar": "",
+    "tags_ar": [],
+    "desc_ar": "",
+    "thumb": "thumbs/2026-02-12.webp"
+  },
+  {
+    "name": "2026-01-21.webp",
+    "base": "2026-01-21",
+    "slug": "2026-01-21",
+    "date": "2026-01-21",
+    "title": "I bought it !",
+    "tags": [
+      "Trump",
+      "France",
+      "Greenland",
+      "Sweden",
+      "danmark"
+    ],
+    "desc": "- Russia will take your home\n- I bought it !\nCartoon: Ahmad Qaddura",
+    "image": "cartoons/2026-01-21.webp",
+    "page": "c/2026-01-21.html",
+    "width": 1500,
+    "height": 1061,
+    "title_ar": "لقد اشتريته!",
+    "tags_ar": [
+      "ترامب",
+      "فرنسا",
+      "غرينلاند",
+      "السويد",
+      "الدنمارك"
+    ],
+    "desc_ar": "- روسيا ستأخذ بيتك\n- لقد اشتريته!\nرسم: أحمد قدورة",
+    "thumb": "thumbs/2026-01-21.webp"
+  },
+  {
+    "name": "2026-01-18_B.webp",
+    "base": "2026-01-18_B",
+    "slug": "2026-01-18_B",
+    "date": "2026-01-18",
+    "title": "",
+    "tags": [],
+    "desc": "",
+    "image": "cartoons/2026-01-18_B.webp",
+    "page": "c/2026-01-18_B.html",
+    "width": 1500,
+    "height": 1061,
+    "title_ar": "",
+    "tags_ar": [],
+    "desc_ar": "",
+    "thumb": "thumbs/2026-01-18_B.webp"
+  },
+  {
+    "name": "2026-01-18.webp",
+    "base": "2026-01-18",
+    "slug": "2026-01-18",
+    "date": "2026-01-18",
+    "title": "Donald Trump and Nobel Peace Prize",
+    "tags": [
+      "NobelPrize",
+      "Donald_Trump"
+    ],
+    "desc": "Donald Trump and Nobel Peace Prize\nCartoon: Ahmad Qaddura",
+    "image": "cartoons/2026-01-18.webp",
+    "page": "c/2026-01-18.html",
+    "width": 1500,
+    "height": 1061,
+    "title_ar": "دونالد ترامب وجائزة نوبل للسلام",
+    "tags_ar": [
+      "جائزة_نوبل",
+      "دونالد_ترامب"
+    ],
+    "desc_ar": "دونالد ترامب وجائزة نوبل للسلام\nرسم: أحمد قدورة",
+    "thumb": "thumbs/2026-01-18.webp"
+  },
+  {
+    "name": "2026-01-17.webp",
+    "base": "2026-01-17",
+    "slug": "2026-01-17",
+    "date": "2026-01-17",
+    "title": "French Diplomatic and Military Moves in Greenland",
+    "tags": [
+      "France",
+      "Greenland"
+    ],
+    "desc": "French Diplomatic and Military Moves in Greenland\nCartoon: Ahmad Qaddura",
+    "image": "cartoons/2026-01-17.webp",
+    "page": "c/2026-01-17.html",
+    "width": 1500,
+    "height": 1061,
+    "title_ar": "تحركات فرنسية دبلوماسية وعسكرية في غرينلاند",
+    "tags_ar": [
+      "فرنسا",
+      "غرينلاند"
+    ],
+    "desc_ar": "تحركات فرنسية دبلوماسية وعسكرية في غرينلاند\nرسم: أحمد قدورة",
+    "thumb": "thumbs/2026-01-17.webp"
+  },
+  {
+    "name": "2026-01-16.webp",
+    "base": "2026-01-16",
+    "slug": "2026-01-16",
+    "date": "2026-01-16",
+    "title": "“What if we change the curtains to green?”",
+    "tags": [
+      "Greenland",
+      "danmark",
+      "Trump"
+    ],
+    "desc": "“What if we change the curtains to green?”\nCartoon: Ahmad Qaddura",
+    "image": "cartoons/2026-01-16.webp",
+    "page": "c/2026-01-16.html",
+    "width": 1500,
+    "height": 1061,
+    "title_ar": "«ما رأيكم لو غيّرنا الستائر إلى الأخضر؟»",
+    "tags_ar": [
+      "غرينلاند",
+      "الدنمارك",
+      "ترامب"
+    ],
+    "desc_ar": "«ما رأيكم لو غيّرنا الستائر إلى الأخضر؟»\nرسم: أحمد قدورة",
+    "thumb": "thumbs/2026-01-16.webp"
+  },
+  {
+    "name": "2026-01-14.webp",
+    "base": "2026-01-14",
+    "slug": "2026-01-14",
+    "date": "2026-01-14",
+    "title": "Greenland",
+    "tags": [
+      "Greenland",
+      "danmark",
+      "Trump"
+    ],
+    "desc": "Greenland\nCartoon: Ahmad Qaddura",
+    "image": "cartoons/2026-01-14.webp",
+    "page": "c/2026-01-14.html",
+    "width": 1500,
+    "height": 844,
+    "title_ar": "غرينلاند",
+    "tags_ar": [
+      "غرينلاند",
+      "الدنمارك",
+      "ترامب"
+    ],
+    "desc_ar": "غرينلاند\nرسم: أحمد قدورة",
+    "thumb": "thumbs/2026-01-14.webp"
+  },
+  {
+    "name": "2026-01-11.webp",
+    "base": "2026-01-11",
+    "slug": "2026-01-11",
+    "date": "2026-01-11",
+    "title": "",
+    "tags": [],
+    "desc": "",
+    "image": "cartoons/2026-01-11.webp",
+    "page": "c/2026-01-11.html",
+    "width": 1500,
+    "height": 1500,
+    "title_ar": "",
+    "tags_ar": [],
+    "desc_ar": "",
+    "thumb": "thumbs/2026-01-11.webp"
+  },
+  {
+    "name": "2026-01-10.webp",
+    "base": "2026-01-10",
+    "slug": "2026-01-10",
+    "date": "2026-01-10",
+    "title": "“Make America great again”",
+    "tags": [
+      "Venezuela",
+      "america",
+      "Donald_Trump"
+    ],
+    "desc": "“Make America great again”\nCartoon: Ahmad Qaddura",
+    "image": "cartoons/2026-01-10.webp",
+    "page": "c/2026-01-10.html",
+    "width": 1500,
+    "height": 1500,
+    "title_ar": "«لنجعل أمريكا عظيمة مجدداً»",
+    "tags_ar": [
+      "فنزويلا",
+      "أمريكا",
+      "دونالد_ترامب"
+    ],
+    "desc_ar": "«لنجعل أمريكا عظيمة مجدداً»\nرسم: أحمد قدورة",
+    "thumb": "thumbs/2026-01-10.webp"
+  },
+  {
+    "name": "2026-01-08.webp",
+    "base": "2026-01-08",
+    "slug": "2026-01-08",
+    "date": "2026-01-08",
+    "title": "I’m a bit late today",
+    "tags": [
+      "Sweden",
+      "French",
+      "Netherlands",
+      "Germany"
+    ],
+    "desc": "“I’m a bit late today, because the tram still hasn’t arrived”\nCartoon: Ahmad Qaddura",
+    "image": "cartoons/2026-01-08.webp",
+    "page": "c/2026-01-08.html",
+    "width": 1500,
+    "height": 1500,
+    "title_ar": "تأخرت قليلاً اليوم",
+    "tags_ar": [
+      "السويد",
+      "فرنسا",
+      "هولندا",
+      "ألمانيا"
+    ],
+    "desc_ar": "«تأخرت قليلاً اليوم، لأن الترام لم يصل بعد»\nرسم: أحمد قدورة",
+    "thumb": "thumbs/2026-01-08.webp"
+  },
+  {
+    "name": "2026-01-06_B.webp",
+    "base": "2026-01-06_B",
+    "slug": "2026-01-06_B",
+    "date": "2026-01-06",
+    "title": "Gothenburg Today",
+    "tags": [
+      "Gothenborg",
+      "Sweden"
+    ],
+    "desc": "Gothenburg Today\nGöteborg idag\nCartoon: Ahmad Qaddura",
+    "image": "cartoons/2026-01-06_B.webp",
+    "page": "c/2026-01-06_B.html",
+    "width": 1500,
+    "height": 844,
+    "title_ar": "غوتنبرغ اليوم",
+    "tags_ar": [
+      "غوتنبرغ",
+      "السويد"
+    ],
+    "desc_ar": "غوتنبرغ اليوم\nرسم: أحمد قدورة",
+    "thumb": "thumbs/2026-01-06_B.webp"
+  },
+  {
+    "name": "2026-01-06.webp",
+    "base": "2026-01-06",
+    "slug": "2026-01-06",
+    "date": "2026-01-06",
+    "title": "Drill, baby, drill",
+    "tags": [
+      "drill_baby_drill",
+      "Donald_Trump"
+    ],
+    "desc": "Drill, baby, drill\nCartoon: Ahmad Qaddura",
+    "image": "cartoons/2026-01-06.webp",
+    "page": "c/2026-01-06.html",
+    "width": 1500,
+    "height": 1061,
+    "title_ar": "احفر يا عزيزي، احفر",
+    "tags_ar": [
+      "احفر_يا_عزيزي_احفر",
+      "دونالد_ترامب"
+    ],
+    "desc_ar": "احفر يا عزيزي، احفر\nرسم: أحمد قدورة",
+    "thumb": "thumbs/2026-01-06.webp"
+  },
+  {
+    "name": "2026-01-05_B.webp",
+    "base": "2026-01-05_B",
+    "slug": "2026-01-05_B",
+    "date": "2026-01-05",
+    "title": "“I’d like to watch the next episode”",
+    "tags": [
+      "Donald_Trump"
+    ],
+    "desc": "“I’d like to watch the next episode”\nCartoon: Ahmad Qaddura",
+    "image": "cartoons/2026-01-05_B.webp",
+    "page": "c/2026-01-05_B.html",
+    "width": 1500,
+    "height": 1061,
+    "title_ar": "«أودّ مشاهدة الحلقة التالية»",
+    "tags_ar": [
+      "دونالد_ترامب"
+    ],
+    "desc_ar": "«أودّ مشاهدة الحلقة التالية»\nرسم: أحمد قدورة",
+    "thumb": "thumbs/2026-01-05_B.webp"
+  },
+  {
+    "name": "2026-01-05.webp",
+    "base": "2026-01-05",
+    "slug": "2026-01-05",
+    "date": "2026-01-05",
+    "title": "Trump’s game",
+    "tags": [
+      "Trump",
+      "world"
+    ],
+    "desc": "Trump’s game\nCartoon: Ahmad Qaddura",
+    "image": "cartoons/2026-01-05.webp",
+    "page": "c/2026-01-05.html",
+    "width": 1500,
+    "height": 1061,
+    "title_ar": "لعبة ترامب",
+    "tags_ar": [
+      "ترامب",
+      "العالم"
+    ],
+    "desc_ar": "لعبة ترامب\nرسم: أحمد قدورة",
+    "thumb": "thumbs/2026-01-05.webp"
+  },
+  {
+    "name": "2026-01-03.webp",
+    "base": "2026-01-03",
+    "slug": "2026-01-03",
+    "date": "2026-01-03",
+    "title": "Don’t Play Judge",
+    "tags": [
+      "Trump",
+      "justice"
+    ],
+    "desc": "Don’t Play Judge\nCartoon: Ahmad Qaddura",
+    "image": "cartoons/2026-01-03.webp",
+    "page": "c/2026-01-03.html",
+    "width": 1500,
+    "height": 1061,
+    "title_ar": "لا تلعب دور القاضي",
+    "tags_ar": [
+      "ترامب",
+      "العدالة"
+    ],
+    "desc_ar": "لا تلعب دور القاضي\nرسم: أحمد قدورة",
+    "thumb": "thumbs/2026-01-03.webp"
+  },
+  {
     "name": "2025-03-08.webp",
     "base": "2025-03-08",
     "slug": "2025-03-08",
