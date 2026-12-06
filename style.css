@@ -2883,8 +2883,9 @@ html.lang-ar .form-status.error {
 }
 .support-thanks {
     margin: 0 auto;
-    font-weight: 600;
-    line-height: 1.5;
+    max-width: 480px;
+    line-height: 1.65;
+    color: var(--ink-gray);
 }
 .support-amounts {
     display: flex;
