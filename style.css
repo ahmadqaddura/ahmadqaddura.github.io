@@ -2481,6 +2481,7 @@ html.lang-ar .story-heading,
 html.lang-ar .platform-name,
 html.lang-ar .shop-title,
 html.lang-ar .store-box h3,
+html.lang-ar .store-notice-title,
 html.lang-ar .product-title,
 html.lang-ar .collection-title,
 html.lang-ar .about-subheading,
@@ -2801,4 +2802,40 @@ html.lang-ar .form-status.error {
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
+}
+
+/* Store: fulfillment notice at the top of the page */
+:where(body.page-store) .store-notice {
+    margin: 32px 0 8px;
+    padding: 22px 26px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-line);
+    border-inline-start: 4px solid var(--accent-red);
+}
+:where(body.page-store) .store-notice-kicker {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-red);
+    margin-bottom: 6px;
+}
+:where(body.page-store) .store-notice-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin: 0 0 10px;
+}
+:where(body.page-store) .store-notice p {
+    margin: 0 0 10px;
+    line-height: 1.65;
+    color: var(--ink-black);
+}
+:where(body.page-store) .store-notice .editorial-btn {
+    margin-top: 6px;
+}
+@media (max-width: 600px) {
+    :where(body.page-store) .store-notice {
+        padding: 18px 18px;
+    }
 }
