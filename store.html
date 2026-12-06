@@ -440,7 +440,12 @@
             });
 
             try {
-                const colRes = await fetch(`${API_BASE}/collections?storefront_token=${TOKEN}&size=50`);
+                const [colRes, coversMap] = await Promise.all([
+                    fetch(`${API_BASE}/collections?storefront_token=${TOKEN}&size=50`),
+                    fetch("/store-covers.json", { cache: "no-cache" })
+                        .then(r => (r.ok ? r.json() : {}))
+                        .catch(() => ({}))
+                ]);
                 if (!colRes.ok) throw new Error("Collections API error");
                 const colData = await colRes.json();
                 const rawCols = (colData.results || []).filter(c => c && c.slug && c.slug !== "all");
@@ -477,7 +482,7 @@
                         return {
                             slug: c.slug,
                             name: decodeEntities(c.name).trim(),
-                            cover: getProductImage(items[0]),
+                            cover: (coversMap && coversMap[c.slug]) || getProductImage(items[0]),
                             minPriceText: minPrice ? formatPrice(minPrice) : "",
                             items
                         };
