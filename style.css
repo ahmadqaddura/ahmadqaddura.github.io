@@ -2839,3 +2839,23 @@ html.lang-ar .form-status.error {
         padding: 18px 18px;
     }
 }
+
+/* Store notice: second paragraph opens with "Read more" */
+:where(body.page-store) .store-notice-more summary {
+    display: inline-block;
+    cursor: pointer;
+    list-style: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent-red);
+    border-bottom: 1px solid currentColor;
+    margin-bottom: 12px;
+}
+:where(body.page-store) .store-notice-more summary::-webkit-details-marker { display: none; }
+:where(body.page-store) .store-notice-more summary::after { content: " \25BE"; }
+:where(body.page-store) .store-notice-more[open] summary::after { content: " \25B4"; }
+:where(body.page-store) .store-notice-more .rm-less,
+:where(body.page-store) .store-notice-more[open] .rm-more { display: none; }
+:where(body.page-store) .store-notice-more[open] .rm-less { display: inline; }
+:where(body.page-store) .store-notice-more p { margin-top: 0; }
+:where(body.page-store) .store-notice-more + .editorial-btn { display: table; }

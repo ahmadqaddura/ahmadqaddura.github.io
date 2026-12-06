@@ -157,6 +157,7 @@
         "All products in the official online store are printed, packed and shipped worldwide by Fourthwall. Fourthwall also handles all customer service for these orders: delivery, tracking, damaged or wrong items, sizes, returns and refunds.": "جميع منتجات المتجر الرسمي تتم طباعتها وتغليفها وشحنها إلى كل أنحاء العالم عن طريق موقع Fourthwall، وهو المسؤول أيضاً عن خدمة الزبائن بالكامل لهذه الطلبات: التوصيل والتتبّع والمنتجات التالفة أو الخاطئة والمقاسات والإرجاع واسترداد المال.",
         "For any question or problem with an order, please contact Fourthwall support directly through the store's contact page and include your order number. Orders placed on Redbubble are handled by Redbubble.": "لأي سؤال أو مشكلة في طلبك، يُرجى التواصل مباشرة مع خدمة دعم Fourthwall عبر صفحة التواصل في المتجر مع ذكر رقم الطلب. أما الطلبات من Redbubble فتتولاها Redbubble.",
         "Contact Store Support →": "التواصل مع دعم المتجر ←",
+        "Show less": "عرض أقل",
         "Browse by collection • Choose a product type to explore all designs": "تصفّح حسب المجموعة • اختر نوع المنتج لاستعراض كل التصاميم",
         "Visit Online Store →": "زيارة المتجر ←",
         "← All Collections": "→ كل المجموعات",
