@@ -2840,7 +2840,7 @@ html.lang-ar .form-status.error {
     }
 }
 
-/* Store notice: second paragraph opens with "Read more" */
+/* Store notice: details text opens with "Read more" */
 :where(body.page-store) .store-notice-more summary {
     display: inline-block;
     cursor: pointer;
