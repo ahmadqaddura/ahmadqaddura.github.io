@@ -2859,3 +2859,62 @@ html.lang-ar .form-status.error {
 :where(body.page-store) .store-notice-more[open] .rm-less { display: inline; }
 :where(body.page-store) .store-notice-more p { margin-top: 0; }
 :where(body.page-store) .store-notice-more + .editorial-btn { display: table; }
+
+/* Home: donation card (Ko-fi) */
+.support-card {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 40px 32px 36px;
+    text-align: center;
+    border: 1px solid var(--border-line);
+    border-top: 4px solid var(--accent-red);
+}
+.support-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    margin: 0 0 14px;
+}
+.support-lead {
+    margin: 0 auto 10px;
+    max-width: 480px;
+    line-height: 1.65;
+    color: var(--ink-gray);
+}
+.support-thanks {
+    margin: 0 auto;
+    font-weight: 600;
+    line-height: 1.5;
+}
+.support-amounts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 26px 0 22px;
+}
+.support-amount {
+    min-width: 88px;
+    padding: 12px 20px;
+    border: 1px solid #111;
+    background: #fff;
+    color: #111;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+.support-amount:hover {
+    background: var(--accent-red);
+    border-color: var(--accent-red);
+    color: #fff;
+}
+.support-cta {
+    padding: 14px 32px;
+    font-size: 1rem;
+}
+@media (max-width: 600px) {
+    .support-card { padding: 30px 18px 28px; }
+    .support-title { font-size: 1.55rem; }
+    .support-amount { flex: 1 1 40%; min-width: 0; }
+}
