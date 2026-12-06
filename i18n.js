@@ -151,9 +151,10 @@
         "More from Press & Projects": "المزيد من الصحافة والمشاريع",
 
         // Store
-        "Support Independent Cartooning": "ادعم الكاريكاتير المستقل",
-        "No newspaper, no sponsor, no one deciding what I draw. Reader support keeps it that way.": "لا صحيفة ولا راعٍ ولا أحد يقرّر ما أرسمه. دعم القرّاء هو ما يُبقي الأمر هكذا.",
-        "Support on Ko-fi →": "ادعمني على Ko-fi ←",
+        "Make a donation": "قدّم تبرّعاً",
+        "Donate on Ko-fi →": "تبرّع عبر Ko-fi ←",
+        "Your support helps me make more editorial cartoons! Thank you!": "دعمك يساعدني على رسم المزيد من الكاريكاتير الصحفي! شكراً لك!",
+        "Custom": "مبلغ آخر",
         "Official Online Store": "المتجر الرسمي",
         "Please read before ordering": "يُرجى القراءة قبل الطلب",
         "Printing, Shipping & Customer Service by Fourthwall": "الطباعة والشحن وخدمة الزبائن عن طريق Fourthwall",
