@@ -374,9 +374,28 @@
                     return;
                 }
                 paginationEl.style.display = "flex";
+                const pageWindow = window.innerWidth <= 560
+                    ? (totalPages <= 5
+                        ? Array.from({ length: totalPages }, (_, i) => i + 1)
+                        : currentPage <= 3
+                            ? [1, 2, 3, "...", totalPages]
+                            : currentPage >= totalPages - 2
+                                ? [1, "...", totalPages - 2, totalPages - 1, totalPages]
+                                : [1, "...", currentPage, "...", totalPages])
+                    : (totalPages <= 7
+                        ? Array.from({ length: totalPages }, (_, i) => i + 1)
+                        : currentPage <= 4
+                            ? [1, 2, 3, 4, 5, "...", totalPages]
+                            : currentPage >= totalPages - 3
+                                ? [1, "...", totalPages - 4, totalPages - 3, totalPages - 2, totalPages - 1, totalPages]
+                                : [1, "...", currentPage - 1, currentPage, currentPage + 1, "...", totalPages]);
                 let html = `<button type="button" class="page-btn" ${currentPage === 1 ? "disabled" : ""} data-page="${currentPage - 1}">&larr; Previous</button>`;
-                for (let i = 1; i <= totalPages; i++) {
-                    html += `<button type="button" class="page-btn ${i === currentPage ? "active" : ""}" data-page="${i}">${i}</button>`;
+                for (const item of pageWindow) {
+                    if (item === "...") {
+                        html += `<span class="page-ellipsis" aria-hidden="true">&hellip;</span>`;
+                    } else {
+                        html += `<button type="button" class="page-btn ${item === currentPage ? "active" : ""}" data-page="${item}" aria-label="Page ${item}"${item === currentPage ? ' aria-current="page"' : ""}>${item}</button>`;
+                    }
                 }
                 html += `<button type="button" class="page-btn" ${currentPage === totalPages ? "disabled" : ""} data-page="${currentPage + 1}">Next &rarr;</button>`;
                 paginationEl.innerHTML = html;

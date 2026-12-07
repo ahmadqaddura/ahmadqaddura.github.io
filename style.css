@@ -197,6 +197,32 @@ h2.section-title {
     cursor: default;
 }
 
+.page-ellipsis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+    color: var(--ink-gray);
+    font-size: 0.9rem;
+    user-select: none;
+}
+
+@media (max-width: 560px) {
+    .pagination {
+        gap: 5px;
+        margin-top: 32px;
+        padding-top: 20px;
+    }
+    .page-btn {
+        padding: 6px 9px;
+        font-size: 0.82rem;
+    }
+    .page-ellipsis {
+        padding: 0 2px;
+        font-size: 0.84rem;
+    }
+}
+
 /* Gallery Grid */
 .gallery-grid {
     display: grid;
