@@ -1,5 +1,30 @@
 [
   {
+    "name": "2026-12-06.webp",
+    "base": "2026-12-06",
+    "slug": "2026-12-06",
+    "date": "2026-12-06",
+    "title": "Priorities",
+    "tags": [
+      "Priorities",
+      "ArtificialIntelligence",
+      "BREADPRICE"
+    ],
+    "desc": "",
+    "image": "cartoons/2026-12-06.webp",
+    "page": "c/2026-12-06.html",
+    "width": 1500,
+    "height": 1061,
+    "title_ar": "أولويات",
+    "tags_ar": [
+      "أسعار",
+      "الذكاء_الاصطناعي",
+      "المعيشة"
+    ],
+    "desc_ar": "",
+    "thumb": "thumbs/2026-12-06.webp"
+  },
+  {
     "name": "2026-12-02.webp",
     "base": "2026-12-02",
     "slug": "2026-12-02",
