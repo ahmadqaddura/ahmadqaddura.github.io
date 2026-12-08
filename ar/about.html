@@ -183,12 +183,9 @@
                 const payload = {
                     name: document.getElementById('cf-name').value.trim(),
                     email: document.getElementById('cf-email').value.trim(),
-                    message: document.getElementById('cf-message').value.trim(),
-                    _subject: 'New message from ahmadqaddura.com',
-                    _template: 'table',
-                    _captcha: 'false'
+                    message: document.getElementById('cf-message').value.trim()
                 };
-                const res = await fetch('https://formsubmit.co/ajax/contact@ahmadqaddura.com', {
+                const res = await fetch('https://cartooncontact.ahmadqaddura01.workers.dev', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
