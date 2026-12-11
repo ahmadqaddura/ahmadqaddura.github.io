@@ -1385,6 +1385,88 @@ footer {
     color: var(--accent-red);
     text-decoration: underline;
 }
+:where(body.page-home) .rb-showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+@media (max-width: 900px) {
+    :where(body.page-home) .rb-showcase-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+}
+:where(body.page-home) .rb-card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    background: #FFFFFF;
+    border: 1px solid var(--border-line);
+    border-top: 2px solid var(--ink-black);
+    transition: transform 0.2s ease, box-shadow 0.22s ease;
+}
+:where(body.page-home) .rb-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(20, 20, 20, 0.08);
+}
+:where(body.page-home) .rb-frame {
+    aspect-ratio: 3 / 4;
+    background: var(--bg-paper-alt);
+    overflow: hidden;
+    border-bottom: 1px solid rgba(20, 20, 20, 0.06);
+}
+:where(body.page-home) .rb-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.32s ease;
+}
+:where(body.page-home) .rb-card:hover .rb-frame img {
+    transform: scale(1.03);
+}
+:where(body.page-home) .rb-info {
+    padding: 13px 14px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+}
+:where(body.page-home) .rb-kicker {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-gray);
+}
+:where(body.page-home) .rb-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--ink-black);
+    line-height: 1.3;
+}
+:where(body.page-home) .rb-cta {
+    margin-top: auto;
+    padding-top: 4px;
+    font-size: 0.79rem;
+    font-weight: 600;
+    color: var(--accent-red);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+@media (max-width: 540px) {
+    :where(body.page-home) .rb-showcase-grid {
+        gap: 14px;
+    }
+    :where(body.page-home) .rb-info {
+        padding: 10px 11px 12px;
+    }
+    :where(body.page-home) .rb-title {
+        font-size: 0.9rem;
+    }
+}
 
 /* ==========================================================
    Page: gallery.html  (scoped with :where(body.page-gallery)
