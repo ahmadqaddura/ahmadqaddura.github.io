@@ -1073,6 +1073,106 @@ footer {
     font-style: italic;
 }
 
+.story-shop-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin: 26px 0 36px;
+}
+
+.story-shop-card {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    background: #FFFFFF;
+    border: 1px solid var(--border-line);
+    border-top: 2px solid var(--ink-black);
+    transition: transform 0.2s ease, box-shadow 0.22s ease;
+}
+
+.story-shop-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(20, 20, 20, 0.08);
+}
+
+.story-shop-stage {
+    background: #FFFFFF;
+    padding: 12px;
+    border-bottom: 1px solid rgba(20, 20, 20, 0.06);
+    text-align: center;
+}
+
+.story-shop-stage img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+    cursor: zoom-in;
+}
+
+.story-shop-body {
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+}
+
+.story-shop-caption {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink-black);
+    line-height: 1.3;
+    text-align: center;
+}
+
+.story-shop-btn {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 10px 14px;
+    background: var(--accent-red);
+    border: 1px solid var(--accent-red);
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.story-shop-btn:hover {
+    background: #7A1414;
+    border-color: #7A1414;
+    color: #FFFFFF;
+}
+
+@media (max-width: 560px) {
+    .story-shop-grid {
+        gap: 12px;
+        margin: 20px 0 28px;
+    }
+    .story-shop-stage {
+        padding: 6px;
+    }
+    .story-shop-body {
+        padding: 10px 10px 12px;
+        gap: 9px;
+    }
+    .story-shop-caption {
+        font-size: 0.9rem;
+    }
+    .story-shop-btn {
+        padding: 8px 8px;
+        font-size: 0.76rem;
+    }
+}
+
 .story-body {
     margin-top: 8px;
 }

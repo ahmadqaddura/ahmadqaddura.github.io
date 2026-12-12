@@ -1266,6 +1266,8 @@
                 blkTextPh: "Write your paragraph here...",
                 blkHeadingPh: "Section heading...",
                 blkCaptionPh: "Optional caption under this photo...",
+                blkLinkPh: "Optional Buy Link (e.g. https://www.redbubble.com/shop/ap/...)",
+                blkBtnPh: "Optional Button Text (default: Buy on Redbubble)",
                 changePhoto: "Change Photo",
                 pPublishBtn: "Publish Post",
                 pSaveBtn: "Save Post",
@@ -1390,6 +1392,8 @@
                 blkTextPh: "اكتب الفقرة هنا...",
                 blkHeadingPh: "اكتب العنوان الفرعي هنا...",
                 blkCaptionPh: "تعليق أو شرح اختياري تحت الصورة...",
+                blkLinkPh: "رابط الشراء اختياري (مثلاً رابط التصميم على Redbubble)",
+                blkBtnPh: "نص الزر اختياري (الافتراضي: Buy on Redbubble)",
                 changePhoto: "تغيير الصورة",
                 pPublishBtn: "نشر المنشور",
                 pSaveBtn: "حفظ التعديلات",
@@ -2172,6 +2176,22 @@
             if (e.dataTransfer.files && e.dataTransfer.files[0]) handleCoverSelect(e.dataTransfer.files[0]);
         });
 
+        function decodeBlockCaption(raw) {
+            const parts = String(raw || "").split("||").map(s => s.trim());
+            const cap = parts[0] || "";
+            const link = (parts.length >= 2 && /^https?:\/\//i.test(parts[1])) ? parts[1] : "";
+            const btn = parts.length >= 3 ? parts[2] : "";
+            return { cap, link, btn };
+        }
+
+        function encodeBlockCaption(cap, link, btn) {
+            const c = String(cap || "").trim();
+            const u = String(link || "").trim();
+            const b = String(btn || "").trim();
+            if (!u) return c;
+            return b ? `${c} || ${u} || ${b}` : `${c} || ${u}`;
+        }
+
         function renderBlocksEditor() {
             const wrap = document.getElementById("blocks-list");
             if (!storyBlocks.length) {
@@ -2214,6 +2234,8 @@
                                 <div class="block-photo-fields">
                                     <input type="text" dir="auto" data-blk-cap="${idx}" value="${escHtml(blk.caption || "")}" placeholder="${escHtml(t("blkCaptionPh"))}">
                                     <input type="text" dir="rtl" lang="ar" class="blk-ar" data-blk-cap-ar="${idx}" value="${escHtml(blk.caption_ar || "")}" placeholder="${escHtml(t("blkCaptionArPh"))}">
+                                    <input type="url" dir="ltr" data-blk-link="${idx}" value="${escHtml(blk.linkUrl || "")}" placeholder="${escHtml(t("blkLinkPh"))}">
+                                    <input type="text" dir="auto" data-blk-btn="${idx}" value="${escHtml(blk.btnLabel || "")}" placeholder="${escHtml(t("blkBtnPh"))}">
                                     ${blk.infoText ? `<div class="preview-meta" style="text-align:start;">${escHtml(blk.infoText)}</div>` : ""}
                                 </div>
                             </div>
@@ -2263,6 +2285,9 @@
                         ext: img.ext,
                         infoText: img.infoText,
                         caption: "",
+                        caption_ar: "",
+                        linkUrl: "",
+                        btnLabel: "",
                     });
                 } catch (_) {
                     showAlert("proj-alert", "error", "Could not read one of the selected images.");
@@ -2276,14 +2301,17 @@
             if (!file || replacingBlockIdx < 0 || !storyBlocks[replacingBlockIdx]) return;
             try {
                 const img = await processImageFile(file, 1900, 0.88);
-                const prevCap = storyBlocks[replacingBlockIdx].caption || "";
+                const prev = storyBlocks[replacingBlockIdx];
                 storyBlocks[replacingBlockIdx] = {
                     type: "image",
                     dataUrl: img.dataUrl,
                     base64: img.base64,
                     ext: img.ext,
                     infoText: img.infoText,
-                    caption: prevCap,
+                    caption: prev.caption || "",
+                    caption_ar: prev.caption_ar || "",
+                    linkUrl: prev.linkUrl || "",
+                    btnLabel: prev.btnLabel || "",
                 };
                 renderBlocksEditor();
             } catch (_) {
@@ -2310,6 +2338,14 @@
             const capArIdx = e.target.getAttribute("data-blk-cap-ar");
             if (capArIdx !== null && storyBlocks[Number(capArIdx)]) {
                 storyBlocks[Number(capArIdx)].caption_ar = e.target.value;
+            }
+            const linkIdx = e.target.getAttribute("data-blk-link");
+            if (linkIdx !== null && storyBlocks[Number(linkIdx)]) {
+                storyBlocks[Number(linkIdx)].linkUrl = e.target.value;
+            }
+            const btnIdx = e.target.getAttribute("data-blk-btn");
+            if (btnIdx !== null && storyBlocks[Number(btnIdx)]) {
+                storyBlocks[Number(btnIdx)].btnLabel = e.target.value;
             }
         });
 
@@ -2429,7 +2465,17 @@
                 }
                 storyBlocks = (Array.isArray(fresh.blocks) ? fresh.blocks : []).map(b => {
                     if (b.type === "image") {
-                        return { type: "image", existingSrc: b.src, imageUrl: b.imageUrl, caption: b.caption || "", caption_ar: b.caption_ar || "" };
+                        const parsed = decodeBlockCaption(b.caption || "");
+                        const parsedAr = decodeBlockCaption(b.caption_ar || "");
+                        return {
+                            type: "image",
+                            existingSrc: b.src,
+                            imageUrl: b.imageUrl,
+                            caption: parsed.cap,
+                            caption_ar: parsedAr.cap,
+                            linkUrl: parsed.link || parsedAr.link || "",
+                            btnLabel: parsed.btn || "",
+                        };
                     }
                     return { type: b.type, text: b.text || "", text_ar: b.text_ar || "" };
                 });
@@ -2478,9 +2524,10 @@
 
             const blocksPayload = storyBlocks.map(b => {
                 if (b.type === "image") {
+                    const capEncoded = encodeBlockCaption(b.caption, b.linkUrl, b.btnLabel);
                     const captionAr = String(b.caption_ar || "").trim();
-                    if (b.base64) return { type: "image", base64: b.base64, ext: b.ext, caption: b.caption || "", caption_ar: captionAr };
-                    if (b.existingSrc) return { type: "image", existingSrc: b.existingSrc, caption: b.caption || "", caption_ar: captionAr };
+                    if (b.base64) return { type: "image", base64: b.base64, ext: b.ext, caption: capEncoded, caption_ar: captionAr };
+                    if (b.existingSrc) return { type: "image", existingSrc: b.existingSrc, caption: capEncoded, caption_ar: captionAr };
                     return null;
                 }
                 const txt = String(b.text || "").trim();

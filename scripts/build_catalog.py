@@ -798,9 +798,38 @@ def render_project_page(projects, idx: int, lang: str = "en") -> str:
             f'\n    <meta property="og:image:height" content="{p["height"]}">'
         )
 
+    def _split_cap(raw):
+        parts = [s.strip() for s in str(raw or "").split("||")]
+        cap_t = parts[0] if parts else ""
+        url_t = parts[1] if len(parts) >= 2 and re.match(r"^https?://", parts[1], re.I) else ""
+        btn_t = parts[2] if len(parts) >= 3 else ""
+        return cap_t, url_t, btn_t
+
+    def _parse_img_blk(blk):
+        cap_t, url_t, btn_t = _split_cap(blk.get("caption", ""))
+        if not url_t and blk.get("caption_en"):
+            en_cap, en_url, en_btn = _split_cap(blk.get("caption_en", ""))
+            url_t = en_url
+            if not cap_t:
+                cap_t = en_cap
+            if not btn_t and en_btn and lang != "ar":
+                btn_t = en_btn
+        if not url_t and blk.get("link"):
+            url_t = str(blk.get("link")).strip()
+        if url_t and not btn_t:
+            is_rb = "redbubble.com" in url_t.lower()
+            if lang == "ar":
+                btn_t = "شراء على Redbubble" if is_rb else "شراء الآن"
+            else:
+                btn_t = "Buy on Redbubble" if is_rb else "Buy Now"
+        return cap_t, url_t, btn_t
+
+    shop_link_count = sum(1 for blk in p["blocks"] if blk["type"] == "image" and _parse_img_blk(blk)[1])
+    is_shop_showcase = shop_link_count >= 2
+
     zoom_items = []
     cover_html = ""
-    if p["cover"]:
+    if p["cover"] and not is_shop_showcase:
         z_idx = len(zoom_items)
         zoom_items.append({"src": f"/{p['cover']}", "caption": p["title"]})
         dims_attr = f' width="{p["width"]}" height="{p["height"]}"' if p.get("width") and p.get("height") else ""
@@ -812,26 +841,53 @@ def render_project_page(projects, idx: int, lang: str = "en") -> str:
                 </figure>'''
 
     blocks_html_parts = []
+    shop_run = []
+    arrow = "&larr;" if lang == "ar" else "&rarr;"
+
+    def flush_shop_run():
+        if not shop_run:
+            return
+        blocks_html_parts.append('<div class="story-shop-grid">\n' + "\n".join(shop_run) + '\n</div>')
+        shop_run.clear()
+
     for blk in p["blocks"]:
-        if blk["type"] == "heading":
-            blocks_html_parts.append(f'<h3 class="story-heading" dir="auto">{html.escape(blk["text"])}</h3>')
-        elif blk["type"] == "text":
-            blocks_html_parts.append(f'<p class="story-paragraph" dir="auto">{html.escape(blk["text"])}</p>')
-        elif blk["type"] == "image":
+        if blk["type"] == "image":
+            cap, buy_url, btn_label = _parse_img_blk(blk)
             z_idx = len(zoom_items)
-            cap = blk.get("caption", "")
             zoom_items.append({"src": f"/{blk['path']}", "caption": cap or p["title"]})
             dims_attr = f' width="{blk["width"]}" height="{blk["height"]}"' if blk.get("width") and blk.get("height") else ""
             alt_esc = html.escape(cap or title_raw, quote=True)
+            if buy_url and is_shop_showcase:
+                cap_html = f'<figcaption class="story-shop-caption" dir="auto">{html.escape(cap)}</figcaption>' if cap else ""
+                shop_run.append(f'''
+                    <figure class="story-shop-card">
+                        <div class="story-shop-stage">
+                            <img src="/{blk['path']}" alt="{alt_esc}"{dims_attr} class="zoomable-photo" data-zoom-idx="{z_idx}" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Zoom photo" title="Click to zoom">
+                        </div>
+                        <div class="story-shop-body">
+                            {cap_html}
+                            <a href="{html.escape(buy_url, quote=True)}" target="_blank" rel="noopener" class="story-shop-btn" data-no-i18n>{html.escape(btn_label)} {arrow}</a>
+                        </div>
+                    </figure>''')
+                continue
+            flush_shop_run()
             cap_html = f'<figcaption class="story-caption" dir="auto">{html.escape(cap)}</figcaption>' if cap else ""
+            btn_html = f'<div style="margin-top:12px;"><a href="{html.escape(buy_url, quote=True)}" target="_blank" rel="noopener" class="story-shop-btn" style="width:auto;padding:10px 22px;" data-no-i18n>{html.escape(btn_label)} {arrow}</a></div>' if buy_url else ""
             blocks_html_parts.append(f'''
                 <figure class="story-figure">
                     <div class="story-photo-stage">
                         <img src="/{blk['path']}" alt="{alt_esc}"{dims_attr} class="zoomable-photo" data-zoom-idx="{z_idx}" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Zoom photo" title="Click to zoom">
                     </div>
-                    {cap_html}
+                    {cap_html}{btn_html}
                 </figure>''')
+        else:
+            flush_shop_run()
+            if blk["type"] == "heading":
+                blocks_html_parts.append(f'<h3 class="story-heading" dir="auto">{html.escape(blk["text"])}</h3>')
+            elif blk["type"] == "text":
+                blocks_html_parts.append(f'<p class="story-paragraph" dir="auto">{html.escape(blk["text"])}</p>')
 
+    flush_shop_run()
     blocks_html = "\n".join(blocks_html_parts)
     outlet_html = f'<div class="story-outlet" dir="auto">{html.escape(p["outlet"])}</div>' if p["outlet"] else ""
     summary_html = f'<p class="story-lead" dir="auto">{html.escape(p["summary"])}</p>' if p["summary"] else ""
@@ -1343,6 +1399,7 @@ def localize_project(p):
         if b["type"] in ("text", "heading"):
             b["text"] = b.get("text_ar") or b["text"]
         elif b["type"] == "image":
+            b["caption_en"] = b.get("caption", "")
             b["caption"] = b.get("caption_ar") or b.get("caption", "")
         blocks.append(b)
     return dict(
