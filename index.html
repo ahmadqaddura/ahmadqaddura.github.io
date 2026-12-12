@@ -258,7 +258,7 @@
                 if (!res.ok) throw new Error("Catalog fetch failed");
                 const items = await res.json();
                 const I18N = window.AQ_I18N;
-                const latest = items.slice(0, 3).map(c => I18N ? { ...c, title: I18N.pick(c, "title"), desc: I18N.pick(c, "desc") } : c);
+                const latest = items.slice(0, 4).map(c => I18N ? { ...c, title: I18N.pick(c, "title"), desc: I18N.pick(c, "desc") } : c);
 
                 if (!latest.length) {
                     grid.innerHTML = `<p style="color: var(--ink-gray);">No cartoons published yet.</p>`;
