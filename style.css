@@ -1466,6 +1466,10 @@ footer {
     :where(body.page-home) .rb-title {
         font-size: 0.9rem;
     }
+    :where(body.page-home) .rb-cta {
+        font-size: 0.74rem;
+        white-space: nowrap;
+    }
 }
 
 /* ==========================================================
@@ -1722,6 +1726,32 @@ footer {
     color: var(--accent-red);
     text-decoration: underline;
     cursor: pointer;
+}
+@media (max-width: 560px) {
+    :where(body.page-gallery) .gallery-grid {
+        gap: 14px;
+    }
+    :where(body.page-gallery) .masonry-col {
+        gap: 22px;
+    }
+    :where(body.page-gallery) .card-meta-row {
+        gap: 6px;
+        flex-wrap: wrap;
+    }
+    :where(body.page-gallery) .card-date {
+        font-size: 0.68rem;
+    }
+    :where(body.page-gallery) .card-title {
+        font-size: 0.9rem;
+        line-height: 1.28;
+    }
+    :where(body.page-gallery) .card-excerpt {
+        font-size: 0.78rem;
+        line-height: 1.4;
+    }
+    :where(body.page-gallery) .read-more {
+        font-size: 0.74rem;
+    }
 }
 @media (max-width: 820px) {
     :where(body.page-gallery) .gallery-bar {
