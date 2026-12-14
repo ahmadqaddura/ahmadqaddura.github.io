@@ -349,10 +349,17 @@ def make_thumbnails(items):
 def build_cartoon_buy_actions(c, lang: str = "en") -> str:
     store_url = (c.get("storeUrl") or "").strip()
     rb_url = (c.get("redbubbleUrl") or "").strip()
+    lic_label = "ترخيص للصحافة &larr;" if lang == "ar" else "Press Licensing &rarr;"
     if not store_url and not rb_url:
-        if lang == "ar":
-            return '<a href="../store.html" class="purchase-btn" data-no-i18n>شراء أو ترخيص الرسمة &larr;</a>'
-        return '<a href="../store.html" class="purchase-btn">Purchase / License Cartoon &rarr;</a>'
+        req_title = html.escape(c.get("title") or c.get("date") or "Cartoon", quote=True)
+        req_url = html.escape(f"{SITE_URL}/{('ar/' if lang == 'ar' else '')}{c['page']}", quote=True)
+        req_label = "اطلب هذا التصميم على تيشيرت أو كوب &larr;" if lang == "ar" else "Request on a T-Shirt or Mug &rarr;"
+        return (
+            '<div class="cartoon-buy-group">'
+            f'<button type="button" class="purchase-btn" data-request-merch data-cartoon-title="{req_title}" data-cartoon-url="{req_url}" data-no-i18n>{req_label}</button>'
+            f'<a href="../store.html" class="license-inline-link" data-no-i18n>{lic_label}</a>'
+            '</div>'
+        )
 
     parts = []
     if store_url:
@@ -361,7 +368,6 @@ def build_cartoon_buy_actions(c, lang: str = "en") -> str:
     if rb_url:
         label = "شراء على Redbubble &larr;" if lang == "ar" else "Buy on Redbubble &rarr;"
         parts.append(f'<a href="{html.escape(rb_url, quote=True)}" target="_blank" rel="noopener" class="purchase-btn purchase-btn-rb" data-no-i18n>{label}</a>')
-    lic_label = "ترخيص للصحافة &larr;" if lang == "ar" else "Press Licensing &rarr;"
     parts.append(f'<a href="../store.html" class="license-inline-link" data-no-i18n>{lic_label}</a>')
     return '<div class="cartoon-buy-group">' + "".join(parts) + '</div>'
 
@@ -611,6 +617,7 @@ def render_cartoon_page(items, idx: int, lang: str = "en") -> str:
     </footer>
 
     <script src="/stats.js"></script>
+    <script src="/request-merch.js" defer></script>
     <script>
         (function () {{
             const slug = {json.dumps(c["slug"])};

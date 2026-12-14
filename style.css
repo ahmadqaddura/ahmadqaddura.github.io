@@ -499,6 +499,174 @@ footer {
     color: var(--ink-black);
 }
 
+/* Request Merch / Print Modal on Cartoon Pages */
+.req-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 2100;
+    background: rgba(20, 20, 20, 0.58);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+.req-modal-backdrop.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+.req-modal {
+    width: 100%;
+    max-width: 460px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: var(--bg-paper);
+    border: 1px solid var(--border-line);
+    border-top: 3px solid var(--accent-red);
+    padding: 24px 26px;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.24);
+}
+.req-modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+.req-modal-head h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.28rem;
+    font-weight: 700;
+    color: var(--ink-black);
+    margin: 0 0 4px;
+    line-height: 1.25;
+}
+.req-modal-sub {
+    font-size: 0.85rem;
+    color: var(--ink-gray);
+    margin: 0;
+    line-height: 1.5;
+}
+.req-modal-close {
+    background: none;
+    border: 1px solid var(--border-line);
+    color: var(--ink-black);
+    width: 32px;
+    height: 32px;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+.req-modal-close:hover {
+    background: var(--ink-black);
+    border-color: var(--ink-black);
+    color: #fff;
+}
+.req-cartoon-badge {
+    background: #F2ECE1;
+    border: 1px solid var(--border-line);
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink-black);
+    margin-bottom: 16px;
+}
+.req-field {
+    margin-bottom: 13px;
+}
+.req-field label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ink-black);
+    margin-bottom: 6px;
+}
+.req-field input,
+.req-field textarea {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid var(--border-line);
+    border-radius: 0;
+    background: #fff;
+    color: var(--ink-black);
+    font-family: inherit;
+    font-size: 0.9rem;
+    box-sizing: border-box;
+}
+.req-field input:focus,
+.req-field textarea:focus {
+    outline: none;
+    border-color: var(--ink-black);
+}
+.req-product-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.req-pill {
+    padding: 6px 11px;
+    border: 1px solid var(--border-line);
+    background: #fff;
+    color: var(--ink-black);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.req-pill:hover {
+    border-color: var(--ink-black);
+}
+.req-pill.active {
+    background: var(--ink-black);
+    border-color: var(--ink-black);
+    color: #fff;
+    font-weight: 600;
+}
+.req-status {
+    font-size: 0.86rem;
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+.req-status.success {
+    color: #166534;
+    background: #F0FDF4;
+    border: 1px solid #BBF7D0;
+    padding: 9px 11px;
+}
+.req-status.error {
+    color: #9B1C1C;
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    padding: 9px 11px;
+}
+.req-submit-btn {
+    width: 100%;
+    padding: 11px 18px;
+    background: var(--accent-red);
+    border: 1px solid var(--accent-red);
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s ease;
+}
+.req-submit-btn:hover:not(:disabled) {
+    background: #7A1414;
+    border-color: #7A1414;
+}
+.req-submit-btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
 .share-bar {
     display: flex;
     align-items: center;
