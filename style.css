@@ -3489,3 +3489,338 @@ html[dir="rtl"] .cookie-btn {
     }
 }
 
+/* ==========================================================================
+   MODERN EDITORIAL 2026 DESIGN SYSTEM (v2)
+   Preserves exact warm archival palette (#FAF8F5 / #141414 / #9B1C1C),
+   signature typography (Playfair Display / Inter / Markazi Text),
+   and crisp cartoon artwork edges — while upgrading UI surfaces to
+   soft corners, layered ambient shadows, frosted nav, and fluid motion.
+   Restore point for v1 sharp style: Git tag `design-v1-classic`.
+   ========================================================================== */
+:root {
+    --v2-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --v2-radius-card: 14px;
+    --v2-radius-panel: 16px;
+    --v2-radius-btn: 10px;
+    --v2-radius-pill: 999px;
+    --v2-radius-art: 3px;
+    --v2-shadow-sm: 0 2px 10px rgba(20, 20, 20, 0.05), 0 1px 2px rgba(20, 20, 20, 0.03);
+    --v2-shadow-md: 0 8px 26px rgba(20, 20, 20, 0.08), 0 2px 6px rgba(20, 20, 20, 0.04);
+    --v2-shadow-hover: 0 16px 38px rgba(20, 20, 20, 0.12), 0 4px 12px rgba(155, 28, 28, 0.06);
+    --v2-shadow-btn: 0 4px 14px rgba(20, 20, 20, 0.14);
+    --v2-shadow-btn-red: 0 8px 22px rgba(155, 28, 28, 0.24);
+}
+
+/* 1. Sticky Frosted-Paper Navigation Bar */
+.nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    background: rgba(250, 248, 245, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: box-shadow 0.32s var(--v2-ease), background-color 0.32s ease, border-color 0.32s ease;
+}
+.nav-bar.is-scrolled {
+    background: rgba(250, 248, 245, 0.94);
+    box-shadow: 0 6px 24px rgba(20, 20, 20, 0.07);
+    border-bottom-color: rgba(20, 20, 20, 0.08);
+}
+nav a {
+    border-radius: var(--v2-radius-pill);
+    padding: 6px 14px;
+    transition: color 0.24s var(--v2-ease), background-color 0.24s var(--v2-ease), transform 0.24s var(--v2-ease);
+}
+nav a:hover {
+    background-color: rgba(20, 20, 20, 0.055);
+}
+nav a.active {
+    background-color: rgba(155, 28, 28, 0.09);
+    border-bottom-color: transparent;
+}
+nav a::after {
+    display: none;
+}
+
+/* Language Switcher */
+.lang-switch {
+    border-radius: var(--v2-radius-pill);
+    box-shadow: var(--v2-shadow-sm);
+    overflow: hidden;
+    transition: box-shadow 0.25s var(--v2-ease), border-color 0.25s ease;
+}
+.lang-switch:hover {
+    box-shadow: var(--v2-shadow-md);
+}
+.lang-opt {
+    border-radius: var(--v2-radius-pill);
+    transition: background-color 0.24s var(--v2-ease), color 0.24s var(--v2-ease);
+}
+
+/* 2. Editorial Scroll-Reveal Motion */
+.aq-reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s var(--v2-ease) var(--aq-delay, 0ms), transform 0.65s var(--v2-ease) var(--aq-delay, 0ms);
+    will-change: opacity, transform;
+}
+.aq-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    will-change: auto;
+}
+
+/* 3. Buttons — Soft Corners, Tactile Lift & Press */
+.editorial-btn,
+.purchase-btn,
+.story-shop-btn,
+.req-submit-btn,
+.clear-filter-btn,
+:where(body.page-about) .contact-btn,
+.support-amount {
+    border-radius: var(--v2-radius-btn);
+    transition:
+        background-color 0.26s var(--v2-ease),
+        border-color 0.26s var(--v2-ease),
+        color 0.26s var(--v2-ease),
+        transform 0.26s var(--v2-ease),
+        box-shadow 0.28s var(--v2-ease);
+}
+.editorial-btn:hover,
+.purchase-btn:hover,
+.story-shop-btn:hover,
+.req-submit-btn:hover:not(:disabled),
+:where(body.page-about) .contact-btn:not(:disabled):hover,
+.support-amount:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--v2-shadow-btn-red);
+}
+.editorial-btn:active,
+.purchase-btn:active,
+.story-shop-btn:active,
+.req-submit-btn:active:not(:disabled),
+:where(body.page-about) .contact-btn:active:not(:disabled) {
+    transform: translateY(0) scale(0.985);
+}
+
+/* 4. Cartoon Cards (Home & Gallery) — Elevated Shadow & Smooth Motion, Crisp 4px Artwork Corners */
+:where(body.page-home, body.page-gallery) .art-frame {
+    border-radius: 4px;
+    box-shadow: var(--v2-shadow-sm);
+    border: 1px solid rgba(20, 20, 20, 0.08);
+    overflow: hidden;
+    transition: transform 0.36s var(--v2-ease), box-shadow 0.36s var(--v2-ease), border-color 0.26s ease;
+}
+:where(body.page-home, body.page-gallery) .art-card:hover .art-frame {
+    transform: translateY(-4px);
+    box-shadow: var(--v2-shadow-hover);
+    border-color: rgba(155, 28, 28, 0.2);
+}
+/* Keep cartoon artwork edges crisp so ink borders & signatures are never clipped */
+:where(body.page-home, body.page-gallery) .art-frame img {
+    border-radius: 3px;
+    transition: transform 0.52s var(--v2-ease);
+}
+:where(body.page-home, body.page-gallery) .art-card:hover .art-frame img {
+    transform: scale(1.028);
+}
+
+/* 5. Cartoon Detail Stage & Related Strip */
+.cartoon-stage {
+    border-radius: var(--v2-radius-panel);
+    box-shadow: var(--v2-shadow-md);
+    border: 1px solid rgba(20, 20, 20, 0.08);
+    transition: box-shadow 0.35s var(--v2-ease);
+}
+.cartoon-stage:hover {
+    box-shadow: var(--v2-shadow-hover);
+}
+.cartoon-stage img {
+    border-radius: var(--v2-radius-art);
+}
+.more-item img {
+    border-radius: 8px;
+    box-shadow: var(--v2-shadow-sm);
+    transition: transform 0.34s var(--v2-ease), box-shadow 0.34s var(--v2-ease);
+}
+.more-item:hover img {
+    transform: translateY(-3px) scale(1.015);
+    box-shadow: var(--v2-shadow-md);
+}
+
+/* 6. Store, Redbubble, Platform & Project Shop Cards */
+:where(body.page-home) .rb-card,
+:where(body.page-home) .shop-card,
+:where(body.page-home) .platform-card,
+:where(body.page-store) .collection-card,
+:where(body.page-store) .product-frame,
+.story-shop-card {
+    border-radius: var(--v2-radius-card);
+    box-shadow: var(--v2-shadow-sm);
+    overflow: hidden;
+    transition: transform 0.36s var(--v2-ease), box-shadow 0.36s var(--v2-ease), border-color 0.26s ease;
+}
+:where(body.page-home) .rb-card:hover,
+:where(body.page-home) .shop-card:hover,
+:where(body.page-home) .platform-card:hover,
+:where(body.page-store) .collection-card:hover,
+:where(body.page-store) .product-card:hover .product-frame,
+.story-shop-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--v2-shadow-hover);
+}
+:where(body.page-home) .shop-frame,
+:where(body.page-home) .rb-frame,
+:where(body.page-store) .collection-frame {
+    overflow: hidden;
+}
+:where(body.page-home) .shop-frame img,
+:where(body.page-home) .rb-frame img,
+:where(body.page-store) .collection-frame img,
+:where(body.page-store) .product-frame img,
+.story-shop-stage img {
+    transition: transform 0.55s var(--v2-ease);
+}
+:where(body.page-home) .shop-card:hover .shop-frame img,
+:where(body.page-home) .rb-card:hover .rb-frame img,
+:where(body.page-store) .collection-card:hover .collection-frame img,
+:where(body.page-store) .product-card:hover .product-frame img,
+.story-shop-card:hover .story-shop-stage img {
+    transform: scale(1.04);
+}
+:where(body.page-store) .collection-card,
+:where(body.page-home) .rb-card {
+    border: 1px solid rgba(20, 20, 20, 0.09);
+    border-top: 2px solid var(--ink-black);
+}
+:where(body.page-home) .rb-card {
+    border-top-color: var(--accent-red);
+}
+.story-photo-stage {
+    border-radius: var(--v2-radius-card);
+    box-shadow: var(--v2-shadow-md);
+    overflow: hidden;
+}
+.story-photo-stage img {
+    border-radius: var(--v2-radius-art);
+}
+
+/* 7. Filter Bars, Pills, Search, Dropdowns & Pagination */
+:where(body.page-gallery, body.page-projects) .year-chip,
+.filter-tab,
+:where(body.page-store) .collection-pill,
+.req-pill,
+.share-btn,
+.engage-btn,
+.page-btn {
+    border-radius: var(--v2-radius-pill);
+    transition:
+        background-color 0.24s var(--v2-ease),
+        border-color 0.24s var(--v2-ease),
+        color 0.24s var(--v2-ease),
+        transform 0.24s var(--v2-ease),
+        box-shadow 0.24s var(--v2-ease);
+}
+:where(body.page-gallery, body.page-projects) .year-chip:hover,
+.filter-tab:hover,
+.share-btn:hover,
+.engage-btn:hover,
+.page-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: var(--v2-shadow-sm);
+}
+:where(body.page-gallery, body.page-projects) .year-chip.active,
+.filter-tab.active,
+.page-btn.active {
+    box-shadow: 0 4px 12px rgba(20, 20, 20, 0.16);
+}
+:where(body.page-gallery) .archive-search,
+:where(body.page-projects) .filter-btn,
+:where(body.page-store) .year-btn,
+:where(body.page-about) .form-field input,
+:where(body.page-about) .form-field textarea,
+.req-field input,
+.req-field textarea {
+    border-radius: var(--v2-radius-btn);
+    transition: border-color 0.24s ease, box-shadow 0.24s ease, background-color 0.24s ease;
+}
+:where(body.page-gallery) .archive-search:focus,
+:where(body.page-about) .form-field input:focus,
+:where(body.page-about) .form-field textarea:focus,
+.req-field input:focus,
+.req-field textarea:focus {
+    box-shadow: 0 0 0 3px rgba(155, 28, 28, 0.12);
+}
+:where(body.page-projects) .filter-menu,
+:where(body.page-store) .year-menu {
+    border-radius: 12px;
+    box-shadow: var(--v2-shadow-hover);
+    overflow: hidden;
+}
+
+/* 8. Panels, Modals, Notices, About Portrait & Cookie Banner */
+.req-modal,
+:where(body.page-about) .contact-card,
+:where(body.page-store) .store-notice,
+.support-card,
+.cookie-banner {
+    border-radius: var(--v2-radius-panel);
+    box-shadow: var(--v2-shadow-md);
+}
+.req-modal {
+    box-shadow: 0 24px 60px rgba(20, 20, 20, 0.26);
+    transform: translateY(14px) scale(0.985);
+    transition: transform 0.34s var(--v2-ease), opacity 0.28s ease;
+}
+.req-modal-backdrop.open .req-modal {
+    transform: translateY(0) scale(1);
+}
+.req-modal-close,
+.zoom-close {
+    border-radius: var(--v2-radius-pill);
+    transition: background-color 0.22s ease, transform 0.22s var(--v2-ease);
+}
+.req-modal-close:hover,
+.zoom-close:hover {
+    transform: scale(1.06);
+}
+.req-cartoon-badge {
+    border-radius: 10px;
+}
+.cookie-banner {
+    border-radius: 14px;
+    box-shadow: 0 14px 36px rgba(20, 20, 20, 0.15);
+}
+.cookie-btn {
+    border-radius: var(--v2-radius-pill);
+    transition: background-color 0.22s var(--v2-ease), color 0.22s ease, border-color 0.22s ease, transform 0.22s var(--v2-ease);
+}
+.cookie-btn:hover {
+    transform: translateY(-1px);
+}
+:where(body.page-about) .artist-portrait {
+    border-radius: 18px;
+    box-shadow: var(--v2-shadow-md);
+}
+.social-links a {
+    border-radius: var(--v2-radius-pill);
+    transition: color 0.22s ease, background-color 0.22s ease, transform 0.24s var(--v2-ease);
+}
+.social-links a:hover {
+    transform: translateY(-2px);
+}
+
+/* 9. Accessibility — Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .aq-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
