@@ -3520,21 +3520,24 @@ html[dir="rtl"] .cookie-btn {
     transition: box-shadow 0.32s var(--v2-ease), background-color 0.32s ease, border-color 0.32s ease;
 }
 .nav-bar.is-scrolled {
-    background-color: rgba(242, 236, 225, 0.70);
-    backdrop-filter: blur(16px) saturate(135%);
-    -webkit-backdrop-filter: blur(16px) saturate(135%);
-    border-bottom: 1px solid rgba(20, 20, 20, 0.12);
+    background-color: rgba(242, 236, 225, 0.44);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border-bottom: 1px solid rgba(20, 20, 20, 0.10);
     box-shadow: 0 8px 26px rgba(20, 20, 20, 0.08);
 }
 .nav-bar.is-scrolled nav {
     border-top-color: transparent;
 }
+.nav-bar.is-scrolled nav a:not(.active) {
+    color: #1F1F1F;
+}
 @media (max-width: 760px) {
     .nav-bar.is-scrolled .nav-arrow-left {
-        background: linear-gradient(to right, rgba(242, 236, 225, 0.86) 55%, rgba(242, 236, 225, 0));
+        background: linear-gradient(to right, rgba(242, 236, 225, 0.62) 55%, rgba(242, 236, 225, 0));
     }
     .nav-bar.is-scrolled .nav-arrow-right {
-        background: linear-gradient(to left, rgba(242, 236, 225, 0.86) 55%, rgba(242, 236, 225, 0));
+        background: linear-gradient(to left, rgba(242, 236, 225, 0.62) 55%, rgba(242, 236, 225, 0));
     }
 }
 nav {
