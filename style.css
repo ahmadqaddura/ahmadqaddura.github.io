@@ -3603,9 +3603,9 @@ nav a::after {
     transform: translateY(0) scale(0.985);
 }
 
-/* 4. Cartoon Cards (Home & Gallery) — Elevated Shadow & Smooth Motion, Crisp 4px Artwork Corners */
+/* 4. Cartoon Cards (Home & Gallery) — Unified Soft Corners, Elevated Shadow & Smooth Motion */
 :where(body.page-home, body.page-gallery) .art-frame {
-    border-radius: 4px;
+    border-radius: 12px;
     box-shadow: var(--v2-shadow-sm);
     border: 1px solid rgba(20, 20, 20, 0.08);
     overflow: hidden;
@@ -3616,9 +3616,8 @@ nav a::after {
     box-shadow: var(--v2-shadow-hover);
     border-color: rgba(155, 28, 28, 0.2);
 }
-/* Keep cartoon artwork edges crisp so ink borders & signatures are never clipped */
 :where(body.page-home, body.page-gallery) .art-frame img {
-    border-radius: 3px;
+    border-radius: 0;
     transition: transform 0.52s var(--v2-ease);
 }
 :where(body.page-home, body.page-gallery) .art-card:hover .art-frame img {
@@ -3630,16 +3629,17 @@ nav a::after {
     border-radius: var(--v2-radius-panel);
     box-shadow: var(--v2-shadow-md);
     border: 1px solid rgba(20, 20, 20, 0.08);
+    overflow: hidden;
     transition: box-shadow 0.35s var(--v2-ease);
 }
 .cartoon-stage:hover {
     box-shadow: var(--v2-shadow-hover);
 }
 .cartoon-stage img {
-    border-radius: var(--v2-radius-art);
+    border-radius: 0;
 }
 .more-item img {
-    border-radius: 8px;
+    border-radius: 10px;
     box-shadow: var(--v2-shadow-sm);
     transition: transform 0.34s var(--v2-ease), box-shadow 0.34s var(--v2-ease);
 }
@@ -3648,12 +3648,14 @@ nav a::after {
     box-shadow: var(--v2-shadow-md);
 }
 
-/* 6. Store, Redbubble, Platform & Project Shop Cards */
+/* 6. Store, Redbubble, Platform, Projects & Licensing Cards */
 :where(body.page-home) .rb-card,
 :where(body.page-home) .shop-card,
 :where(body.page-home) .platform-card,
 :where(body.page-store) .collection-card,
 :where(body.page-store) .product-frame,
+:where(body.page-store) .store-box,
+.project-card,
 .story-shop-card {
     border-radius: var(--v2-radius-card);
     box-shadow: var(--v2-shadow-sm);
@@ -3665,19 +3667,43 @@ nav a::after {
 :where(body.page-home) .platform-card:hover,
 :where(body.page-store) .collection-card:hover,
 :where(body.page-store) .product-card:hover .product-frame,
+:where(body.page-store) .store-box:hover,
+.project-card:hover,
 .story-shop-card:hover {
     transform: translateY(-5px);
     box-shadow: var(--v2-shadow-hover);
 }
+/* Proper card surface & inner breathing room for Homepage "From the Shop" cards */
+:where(body.page-home) .shop-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(20, 20, 20, 0.08);
+}
+:where(body.page-home) .shop-card .shop-frame {
+    margin-bottom: 0;
+    border-bottom: 1px solid rgba(20, 20, 20, 0.06);
+}
+:where(body.page-home) .shop-card:hover .shop-frame {
+    box-shadow: none;
+}
+:where(body.page-home) .shop-card .shop-title {
+    padding: 14px 16px 6px;
+    margin-bottom: 0;
+}
+:where(body.page-home) .shop-card .shop-meta {
+    padding: 2px 16px 16px;
+    margin-top: auto;
+}
 :where(body.page-home) .shop-frame,
 :where(body.page-home) .rb-frame,
-:where(body.page-store) .collection-frame {
+:where(body.page-store) .collection-frame,
+.project-card-media {
     overflow: hidden;
 }
 :where(body.page-home) .shop-frame img,
 :where(body.page-home) .rb-frame img,
 :where(body.page-store) .collection-frame img,
 :where(body.page-store) .product-frame img,
+.project-card-media img,
 .story-shop-stage img {
     transition: transform 0.55s var(--v2-ease);
 }
@@ -3685,11 +3711,15 @@ nav a::after {
 :where(body.page-home) .rb-card:hover .rb-frame img,
 :where(body.page-store) .collection-card:hover .collection-frame img,
 :where(body.page-store) .product-card:hover .product-frame img,
+.project-card:hover .project-card-media img,
 .story-shop-card:hover .story-shop-stage img {
     transform: scale(1.04);
 }
 :where(body.page-store) .collection-card,
-:where(body.page-home) .rb-card {
+:where(body.page-store) .store-box,
+:where(body.page-home) .rb-card,
+:where(body.page-home) .platform-card,
+.project-card {
     border: 1px solid rgba(20, 20, 20, 0.09);
     border-top: 2px solid var(--ink-black);
 }
@@ -3702,7 +3732,7 @@ nav a::after {
     overflow: hidden;
 }
 .story-photo-stage img {
-    border-radius: var(--v2-radius-art);
+    border-radius: 0;
 }
 
 /* 7. Filter Bars, Pills, Search, Dropdowns & Pagination */
@@ -3712,6 +3742,7 @@ nav a::after {
 .req-pill,
 .share-btn,
 .engage-btn,
+.detail-like-btn,
 .page-btn {
     border-radius: var(--v2-radius-pill);
     transition:
@@ -3725,6 +3756,7 @@ nav a::after {
 .filter-tab:hover,
 .share-btn:hover,
 .engage-btn:hover,
+.detail-like-btn:hover,
 .page-btn:hover:not(:disabled) {
     transform: translateY(-1px);
     box-shadow: var(--v2-shadow-sm);
@@ -3734,7 +3766,7 @@ nav a::after {
 .page-btn.active {
     box-shadow: 0 4px 12px rgba(20, 20, 20, 0.16);
 }
-:where(body.page-gallery) .archive-search,
+:where(body.page-gallery, body.page-projects) .archive-search,
 :where(body.page-projects) .filter-btn,
 :where(body.page-store) .year-btn,
 :where(body.page-about) .form-field input,
@@ -3744,7 +3776,7 @@ nav a::after {
     border-radius: var(--v2-radius-btn);
     transition: border-color 0.24s ease, box-shadow 0.24s ease, background-color 0.24s ease;
 }
-:where(body.page-gallery) .archive-search:focus,
+:where(body.page-gallery, body.page-projects) .archive-search:focus,
 :where(body.page-about) .form-field input:focus,
 :where(body.page-about) .form-field textarea:focus,
 .req-field input:focus,

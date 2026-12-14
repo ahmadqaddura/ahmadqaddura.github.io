@@ -30,6 +30,8 @@
         ".collection-card",
         ".product-card",
         ".platform-card",
+        ".project-card",
+        ".store-box",
         ".story-shop-card",
         ".story-figure",
         ".story-cover-fig",
@@ -44,17 +46,49 @@
     function initScrollReveal() {
         if (prefersReduced || !("IntersectionObserver" in window)) return;
 
+        const pending = new Set();
+
+        function revealEl(el) {
+            el.classList.add("is-visible");
+            pending.delete(el);
+            io.unobserve(el);
+        }
+
         const io = new IntersectionObserver(
             function (entries) {
                 entries.forEach(function (entry) {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add("is-visible");
-                        io.unobserve(entry.target);
+                    if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+                        revealEl(entry.target);
                     }
                 });
             },
-            { rootMargin: "0px 0px -32px 0px", threshold: 0.04 }
+            { rootMargin: "0px 0px 100px 0px", threshold: 0.01 }
         );
+
+        // Passive scroll/resize sweep guarantees NO element can ever stay stuck hidden
+        let sweepScheduled = false;
+        function sweepVisible() {
+            sweepScheduled = false;
+            const cutoff = window.innerHeight + 80;
+            pending.forEach(function (el) {
+                if (!el.isConnected) {
+                    pending.delete(el);
+                    return;
+                }
+                const rect = el.getBoundingClientRect();
+                if (rect.top <= cutoff) {
+                    revealEl(el);
+                }
+            });
+        }
+        function scheduleSweep() {
+            if (!sweepScheduled && pending.size > 0) {
+                sweepScheduled = true;
+                requestAnimationFrame(sweepVisible);
+            }
+        }
+        window.addEventListener("scroll", scheduleSweep, { passive: true });
+        window.addEventListener("resize", scheduleSweep, { passive: true });
 
         function registerNodes(root) {
             const nodes = root.querySelectorAll ? root.querySelectorAll(REVEAL_SELECTOR) : [];
@@ -64,9 +98,9 @@
                 el.dataset.aqMotionInit = "1";
 
                 const rect = el.getBoundingClientRect();
-                const inInitialView = rect.top < window.innerHeight * 0.96;
+                const inInitialView = rect.top < window.innerHeight * 0.98;
                 el.classList.add("aq-reveal");
-                const delay = Math.min(batchIdx, 5) * 55;
+                const delay = Math.min(batchIdx, 4) * 48;
                 el.style.setProperty("--aq-delay", delay + "ms");
                 batchIdx++;
 
@@ -77,20 +111,11 @@
                         });
                     });
                 } else {
+                    pending.add(el);
                     io.observe(el);
                 }
-
-                // Safety net: never leave an element stuck hidden
-                setTimeout(function () {
-                    if (!el.classList.contains("is-visible")) {
-                        const r = el.getBoundingClientRect();
-                        if (r.top < window.innerHeight + 120) {
-                            el.classList.add("is-visible");
-                            io.unobserve(el);
-                        }
-                    }
-                }, 900);
             });
+            scheduleSweep();
         }
 
         registerNodes(document);
