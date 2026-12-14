@@ -82,7 +82,6 @@
         "Press & Projects": "الصحافة والمشاريع",
         "Store": "المتجر",
         "About & Contact": "عني والتواصل",
-        "© 2026 Ahmad Qaddura. All rights reserved.": "© 2026 أحمد قدورة. جميع الحقوق محفوظة.",
 
         // Home
         "Latest Cartoons": "أحدث الرسومات",

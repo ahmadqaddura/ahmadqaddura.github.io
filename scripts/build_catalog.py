@@ -484,7 +484,7 @@ def render_cartoon_page(items, idx: int, lang: str = "en") -> str:
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="/i18n.js?v=20261206-1"></script>
+    <script src="/i18n.js?v=20261214-1"></script>
     <script src="/analytics.js" defer></script>
     <script src="/motion.js?v=20261214-v2d" defer></script>
     <title>{title_esc} — Ahmad Qaddura</title>{title_ar_meta}
@@ -514,7 +514,7 @@ def render_cartoon_page(items, idx: int, lang: str = "en") -> str:
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Markazi+Text:wght@600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=20261214-v2e">
+    <link rel="stylesheet" href="/style.css?v=20261214-v2f">
 </head>
 <body>
     <header>
@@ -611,7 +611,7 @@ def render_cartoon_page(items, idx: int, lang: str = "en") -> str:
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
                 </a>
             </div>
-            &copy; 2026 Ahmad Qaddura. All rights reserved.
+            <span dir="ltr" data-no-i18n>&copy; 2026 Ahmad Qaddura. All rights reserved.</span>
         </div>
     </footer>
 
@@ -993,7 +993,7 @@ def render_project_page(projects, idx: int, lang: str = "en") -> str:
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="/i18n.js?v=20261206-1"></script>
+    <script src="/i18n.js?v=20261214-1"></script>
     <script src="/analytics.js" defer></script>
     <script src="/motion.js?v=20261214-v2d" defer></script>
     <title>{title_esc} — Ahmad Qaddura</title>
@@ -1023,7 +1023,7 @@ def render_project_page(projects, idx: int, lang: str = "en") -> str:
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Markazi+Text:wght@600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=20261214-v2e">
+    <link rel="stylesheet" href="/style.css?v=20261214-v2f">
 </head>
 <body>
     <header>
@@ -1152,7 +1152,7 @@ def render_project_page(projects, idx: int, lang: str = "en") -> str:
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
                 </a>
             </div>
-            &copy; 2026 Ahmad Qaddura. All rights reserved.
+            <span dir="ltr" data-no-i18n>&copy; 2026 Ahmad Qaddura. All rights reserved.</span>
         </div>
     </footer>
 
@@ -1422,7 +1422,7 @@ def arabize(doc: str, en_url: str, ar_url: str, title: str = None, description: 
         doc = set_meta(doc, "name", "twitter:description", description)
     if 'property="og:locale"' not in doc:
         doc = re.sub(r'(<meta property="og:type"[^>]*>)', r'\1\n    <meta property="og:locale" content="ar_AR">', doc, count=1)
-    doc = doc.replace('<link rel="stylesheet" href="/style.css?v=20261214-v2e', AR_FONTS + '\n    <link rel="stylesheet" href="/style.css?v=20261214-v2e', 1)
+    doc = doc.replace('<link rel="stylesheet" href="/style.css?v=20261214-v2f', AR_FONTS + '\n    <link rel="stylesheet" href="/style.css?v=20261214-v2f', 1)
     return translate_static_html(doc)
 
 

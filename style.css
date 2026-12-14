@@ -3598,6 +3598,21 @@ nav a::after {
     border-bottom: none;
     transition: color 0.22s var(--v2-ease);
 }
+@media (max-width: 600px) {
+    header {
+        padding-top: 48px;
+    }
+    .lang-switch {
+        top: 10px;
+        right: 14px;
+        padding: 2px 10px;
+        gap: 8px;
+    }
+    html.lang-ar .lang-switch {
+        right: 14px;
+        left: auto;
+    }
+}
 
 /* 2. Editorial Scroll-Reveal Motion */
 .aq-reveal {
@@ -3882,6 +3897,9 @@ nav a::after {
 }
 .social-links a:hover {
     transform: translateY(-2px);
+}
+footer .container {
+    direction: ltr;
 }
 
 /* 9. Accessibility — Respect Reduced Motion */
