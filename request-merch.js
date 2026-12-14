@@ -13,7 +13,7 @@
         if (isAr()) {
             return {
                 heading: "اطلب هذا التصميم مطبوعاً",
-                sub: "اختر المنتج الذي تريده وسأتواصل معك عبر البريد فور توفره للشراء.",
+                sub: "هذا ليس شراءً فورياً — أرسل طلبك وسأرسل لك عبر البريد رابطاً مباشراً لطلب المنتج فور توفره.",
                 productLabel: "نوع المنتج",
                 products: [
                     { val: "T-Shirt", label: "تيشيرت" },
@@ -30,14 +30,14 @@
                 notePh: "مثلاً: تيشيرت أسود مقاس L...",
                 submit: "إرسال الطلب",
                 sending: "جارٍ الإرسال...",
-                success: "شكراً لك! تم إرسال طلبك بنجاح، وسأتواصل معك فور تجهيز التصميم.",
+                success: "تم إرسال طلبك بنجاح! سأرسل لك عبر البريد رابطاً مباشراً لطلب المنتج فور تجهيزه.",
                 error: "تعذّر الإرسال حالياً. يُرجى المحاولة لاحقاً أو مراسلتنا على contact@ahmadqaddura.com.",
                 close: "إغلاق",
             };
         }
         return {
             heading: "Request This Design Printed",
-            sub: "Pick the product you'd like and I'll email you a direct link as soon as it's available.",
+            sub: "No payment or obligation — submit your request and I'll email you a direct link to order the product once it's ready.",
             productLabel: "Product",
             products: [
                 { val: "T-Shirt", label: "T-Shirt" },
@@ -54,7 +54,7 @@
             notePh: "e.g. Black T-shirt, size L...",
             submit: "Send Request",
             sending: "Sending...",
-            success: "Thank you! Your request has been sent. I'll email you once it's ready.",
+            success: "Request sent! I'll email you a direct link to order the product as soon as it's ready.",
             error: "Unable to send right now. Please try again or email contact@ahmadqaddura.com.",
             close: "Close",
         };
