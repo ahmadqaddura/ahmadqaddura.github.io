@@ -3515,46 +3515,73 @@ html[dir="rtl"] .cookie-btn {
 .nav-bar {
     position: sticky;
     top: 0;
-    z-index: 90;
-    background: rgba(250, 248, 245, 0.88);
+    z-index: 900;
+    background: rgba(242, 236, 225, 0.90);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    transition: box-shadow 0.32s var(--v2-ease), background-color 0.32s ease, border-color 0.32s ease;
+    transition: box-shadow 0.32s var(--v2-ease), background-color 0.32s ease;
 }
 .nav-bar.is-scrolled {
-    background: rgba(250, 248, 245, 0.94);
-    box-shadow: 0 6px 24px rgba(20, 20, 20, 0.07);
-    border-bottom-color: rgba(20, 20, 20, 0.08);
+    background: rgba(242, 236, 225, 0.96);
+    box-shadow: 0 6px 22px rgba(20, 20, 20, 0.08);
+}
+nav {
+    padding: 12px 0 13px;
+    gap: 10px;
 }
 nav a {
+    font-size: 0.78rem;
+    letter-spacing: 0.07em;
     border-radius: var(--v2-radius-pill);
     padding: 6px 14px;
-    transition: color 0.24s var(--v2-ease), background-color 0.24s var(--v2-ease), transform 0.24s var(--v2-ease);
+    border-bottom: none;
+    color: var(--ink-gray);
+    transition: color 0.22s var(--v2-ease), background-color 0.22s var(--v2-ease), box-shadow 0.22s var(--v2-ease);
 }
 nav a:hover {
-    background-color: rgba(20, 20, 20, 0.055);
-}
-nav a.active {
-    background-color: rgba(155, 28, 28, 0.09);
+    color: var(--ink-black);
+    background-color: rgba(20, 20, 20, 0.07);
     border-bottom-color: transparent;
+}
+nav a.active,
+nav a.active:hover {
+    background-color: var(--ink-black);
+    color: #FAF8F5;
+    border-bottom-color: transparent;
+    box-shadow: 0 2px 8px rgba(20, 20, 20, 0.16);
 }
 nav a::after {
     display: none;
 }
+@media (max-width: 760px) {
+    nav {
+        padding: 9px 4px 10px;
+        gap: 6px;
+    }
+    nav a {
+        font-size: 0.74rem;
+        letter-spacing: 0.05em;
+        padding: 5px 12px;
+    }
+}
 
 /* Language Switcher */
 .lang-switch {
+    height: auto;
+    padding: 3px 12px;
+    background: rgba(250, 248, 245, 0.78);
+    border: 1px solid rgba(20, 20, 20, 0.11);
     border-radius: var(--v2-radius-pill);
     box-shadow: var(--v2-shadow-sm);
-    overflow: hidden;
-    transition: box-shadow 0.25s var(--v2-ease), border-color 0.25s ease;
+    transition: box-shadow 0.25s var(--v2-ease), border-color 0.25s ease, background-color 0.25s ease;
 }
 .lang-switch:hover {
+    background: #FAF8F5;
     box-shadow: var(--v2-shadow-md);
 }
 .lang-opt {
-    border-radius: var(--v2-radius-pill);
-    transition: background-color 0.24s var(--v2-ease), color 0.24s var(--v2-ease);
+    border-bottom: none;
+    transition: color 0.22s var(--v2-ease);
 }
 
 /* 2. Editorial Scroll-Reveal Motion */
