@@ -1,5 +1,30 @@
 [
   {
+    "name": "2026-12-14.webp",
+    "base": "2026-12-14",
+    "slug": "2026-12-14",
+    "date": "2026-12-14",
+    "title": "Changing Faces",
+    "tags": [
+      "gaza",
+      "Political",
+      "Israeli_crimes"
+    ],
+    "desc": "The faces change, the occupation’s crimes remain the same.",
+    "image": "cartoons/2026-12-14.webp",
+    "page": "c/2026-12-14.html",
+    "width": 1500,
+    "height": 1061,
+    "title_ar": "وجوه متغيرة",
+    "tags_ar": [
+      "سياسة",
+      "غزة",
+      "جرائم_الاحتلال"
+    ],
+    "desc_ar": "تتبدّل الوجوه، وإجرام الاحتلال ذاته.",
+    "thumb": "thumbs/2026-12-14.webp"
+  },
+  {
     "name": "2026-12-09.webp",
     "base": "2026-12-09",
     "slug": "2026-12-09",
