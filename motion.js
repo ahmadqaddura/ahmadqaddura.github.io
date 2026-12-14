@@ -4,13 +4,15 @@
     const prefersReduced =
         window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // 1. Sticky frosted nav-bar elevation on scroll
+    // 1. Sticky frosted nav-bar elevation & translucency only once docked at top
     function initStickyNav() {
         const nav = document.querySelector(".nav-bar");
         if (!nav) return;
+        const header = document.querySelector("header");
         let ticking = false;
         function update() {
-            nav.classList.toggle("is-scrolled", window.scrollY > 18);
+            const threshold = header ? Math.max(header.offsetHeight - 4, 24) : 48;
+            nav.classList.toggle("is-scrolled", window.scrollY >= threshold);
             ticking = false;
         }
         window.addEventListener("scroll", function () {
@@ -19,6 +21,7 @@
                 requestAnimationFrame(update);
             }
         }, { passive: true });
+        window.addEventListener("resize", update, { passive: true });
         update();
     }
 

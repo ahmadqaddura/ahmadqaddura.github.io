@@ -3511,19 +3511,31 @@ html[dir="rtl"] .cookie-btn {
     --v2-shadow-btn-red: 0 8px 22px rgba(155, 28, 28, 0.24);
 }
 
-/* 1. Sticky Frosted-Paper Navigation Bar */
+/* 1. Sticky Frosted-Paper Navigation Bar (solid at top, frosted glass only while scrolled) */
 .nav-bar {
     position: sticky;
     top: 0;
     z-index: 900;
-    background: rgba(242, 236, 225, 0.90);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    transition: box-shadow 0.32s var(--v2-ease), background-color 0.32s ease;
+    background-color: #F2ECE1;
+    transition: box-shadow 0.32s var(--v2-ease), background-color 0.32s ease, border-color 0.32s ease;
 }
 .nav-bar.is-scrolled {
-    background: rgba(242, 236, 225, 0.96);
-    box-shadow: 0 6px 22px rgba(20, 20, 20, 0.08);
+    background-color: rgba(242, 236, 225, 0.70);
+    backdrop-filter: blur(16px) saturate(135%);
+    -webkit-backdrop-filter: blur(16px) saturate(135%);
+    border-bottom: 1px solid rgba(20, 20, 20, 0.12);
+    box-shadow: 0 8px 26px rgba(20, 20, 20, 0.08);
+}
+.nav-bar.is-scrolled nav {
+    border-top-color: transparent;
+}
+@media (max-width: 760px) {
+    .nav-bar.is-scrolled .nav-arrow-left {
+        background: linear-gradient(to right, rgba(242, 236, 225, 0.86) 55%, rgba(242, 236, 225, 0));
+    }
+    .nav-bar.is-scrolled .nav-arrow-right {
+        background: linear-gradient(to left, rgba(242, 236, 225, 0.86) 55%, rgba(242, 236, 225, 0));
+    }
 }
 nav {
     padding: 12px 0 13px;
