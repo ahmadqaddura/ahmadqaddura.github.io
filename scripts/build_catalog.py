@@ -485,6 +485,7 @@ def render_cartoon_page(items, idx: int, lang: str = "en") -> str:
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="/i18n.js?v=20261206-1"></script>
+    <script src="/analytics.js" defer></script>
     <title>{title_esc} — Ahmad Qaddura</title>{title_ar_meta}
     <meta name="description" content="{desc_meta_esc}">
     <link rel="canonical" href="{canonical}">
@@ -992,6 +993,7 @@ def render_project_page(projects, idx: int, lang: str = "en") -> str:
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="/i18n.js?v=20261206-1"></script>
+    <script src="/analytics.js" defer></script>
     <title>{title_esc} — Ahmad Qaddura</title>
     <meta name="description" content="{desc_meta_esc}">
     <link rel="canonical" href="{canonical}">
