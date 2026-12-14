@@ -1005,6 +1005,17 @@
                     </div>
                 </div>
 
+                <div class="field-row" style="margin-top: 14px;">
+                    <div class="field">
+                        <label for="f-store-url" data-i18n="storeUrlLabel">Official Store Link (optional)</label>
+                        <input type="url" id="f-store-url" dir="ltr" placeholder="https://shop.ahmadqaddura.com/products/...">
+                    </div>
+                    <div class="field">
+                        <label for="f-redbubble-url" data-i18n="rbUrlLabel">Redbubble Link (optional)</label>
+                        <input type="url" id="f-redbubble-url" dir="ltr" placeholder="https://www.redbubble.com/shop/ap/...">
+                    </div>
+                </div>
+
                 <div class="modal-foot">
                     <button type="button" class="btn-outline-sm" id="editor-cancel" data-i18n="cancel">Cancel</button>
                     <button type="submit" class="btn-solid-sm" id="editor-submit" data-i18n="publishBtn">Publish Cartoon</button>
@@ -1268,6 +1279,8 @@
                 blkCaptionPh: "Optional caption under this photo...",
                 blkLinkPh: "Optional Buy Link (e.g. https://www.redbubble.com/shop/ap/...)",
                 blkBtnPh: "Optional Button Text (default: Buy on Redbubble)",
+                storeUrlLabel: "Official Store Link (optional)",
+                rbUrlLabel: "Redbubble Link (optional)",
                 changePhoto: "Change Photo",
                 pPublishBtn: "Publish Post",
                 pSaveBtn: "Save Post",
@@ -1394,6 +1407,8 @@
                 blkCaptionPh: "تعليق أو شرح اختياري تحت الصورة...",
                 blkLinkPh: "رابط الشراء اختياري (مثلاً رابط التصميم على Redbubble)",
                 blkBtnPh: "نص الزر اختياري (الافتراضي: Buy on Redbubble)",
+                storeUrlLabel: "رابط المتجر الرسمي — Fourthwall (اختياري)",
+                rbUrlLabel: "رابط Redbubble (اختياري)",
                 changePhoto: "تغيير الصورة",
                 pPublishBtn: "نشر المنشور",
                 pSaveBtn: "حفظ التعديلات",
@@ -1969,6 +1984,30 @@
             return `${d.getFullYear()}-${m}-${day}`;
         }
 
+        function extractShopLinks(rawDesc) {
+            let storeUrl = "", redbubbleUrl = "";
+            const kept = [];
+            for (const ln of String(rawDesc || "").split(/\r?\n/)) {
+                const mSt = ln.trim().match(/^\[\[store:\s*(https?:\/\/[^\]]+?)\s*\]\]$/i);
+                const mRb = ln.trim().match(/^\[\[redbubble:\s*(https?:\/\/[^\]]+?)\s*\]\]$/i);
+                if (mSt) storeUrl = mSt[1].trim();
+                else if (mRb) redbubbleUrl = mRb[1].trim();
+                else kept.push(ln);
+            }
+            return { desc: kept.join("\n").trim(), storeUrl, redbubbleUrl };
+        }
+
+        function attachShopLinks(cleanDesc, storeUrl, redbubbleUrl) {
+            const parts = [];
+            const d = String(cleanDesc || "").trim();
+            const s = String(storeUrl || "").trim();
+            const r = String(redbubbleUrl || "").trim();
+            if (d) parts.push(d);
+            if (s) parts.push(`[[store: ${s}]]`);
+            if (r) parts.push(`[[redbubble: ${r}]]`);
+            return parts.join("\n");
+        }
+
         function openCreateModal() {
             selectedImage = null;
             fileInput.value = "";
@@ -1987,6 +2026,8 @@
             document.getElementById("f-title-ar").value = "";
             tagsAr.set("");
             document.getElementById("f-desc-ar").value = "";
+            document.getElementById("f-store-url").value = "";
+            document.getElementById("f-redbubble-url").value = "";
             document.getElementById("preview-box").classList.remove("show");
             document.getElementById("editor-submit").textContent = t("publishBtn");
             document.getElementById("editor-modal").classList.add("open");
@@ -2007,12 +2048,15 @@
             document.getElementById("f-date").value = item.date || "";
             document.getElementById("f-date").disabled = true;
             document.getElementById("date-hint").textContent = t("dateLockedHint");
+            const parsedItem = extractShopLinks(item.desc || "");
             document.getElementById("f-title").value = item.title || "";
             tagsEn.set(item.tags || []);
-            document.getElementById("f-desc").value = item.desc || "";
+            document.getElementById("f-desc").value = parsedItem.desc;
             document.getElementById("f-title-ar").value = item.title_ar || "";
             tagsAr.set(item.tags_ar || []);
             document.getElementById("f-desc-ar").value = item.desc_ar || "";
+            document.getElementById("f-store-url").value = item.storeUrl || parsedItem.storeUrl || "";
+            document.getElementById("f-redbubble-url").value = item.redbubbleUrl || parsedItem.redbubbleUrl || "";
 
             document.getElementById("preview-img").src = `${item.imageUrl}${item.cacheBust ? `?v=${item.cacheBust}` : ""}`;
             document.getElementById("preview-meta").textContent = item.name;
@@ -2026,7 +2070,12 @@
                 if (document.getElementById("edit-base").value === base) {
                     if (fresh.title) document.getElementById("f-title").value = fresh.title;
                     if (fresh.tags && fresh.tags.length) tagsEn.set(fresh.tags);
-                    document.getElementById("f-desc").value = fresh.desc || "";
+                    const parsedFresh = extractShopLinks(fresh.desc || "");
+                    document.getElementById("f-desc").value = parsedFresh.desc;
+                    if (parsedFresh.storeUrl || parsedFresh.redbubbleUrl) {
+                        document.getElementById("f-store-url").value = parsedFresh.storeUrl;
+                        document.getElementById("f-redbubble-url").value = parsedFresh.redbubbleUrl;
+                    }
                     // Older Worker versions don't send the Arabic fields: keep what we have
                     if ("title_ar" in fresh) {
                         document.getElementById("f-title-ar").value = fresh.title_ar || "";
@@ -2055,7 +2104,10 @@
             const mode = document.getElementById("edit-mode").value;
             const title = document.getElementById("f-title").value.trim();
             const tags = tagsEn.value().trim();
-            const desc = document.getElementById("f-desc").value.trim();
+            const cleanDesc = document.getElementById("f-desc").value.trim();
+            const storeUrl = document.getElementById("f-store-url").value.trim();
+            const redbubbleUrl = document.getElementById("f-redbubble-url").value.trim();
+            const desc = attachShopLinks(cleanDesc, storeUrl, redbubbleUrl);
             const titleAr = document.getElementById("f-title-ar").value.trim();
             const tagsArText = tagsAr.value().trim();
             const descAr = document.getElementById("f-desc-ar").value.trim();
@@ -2096,7 +2148,9 @@
                         date: res.date,
                         title,
                         tags: parsedTags,
-                        desc,
+                        desc: cleanDesc,
+                        storeUrl,
+                        redbubbleUrl,
                         title_ar: titleAr,
                         tags_ar: parsedTagsAr,
                         desc_ar: descAr,
@@ -2123,7 +2177,9 @@
                     if (target) {
                         target.title = title;
                         target.tags = parsedTags;
-                        target.desc = desc;
+                        target.desc = cleanDesc;
+                        target.storeUrl = storeUrl;
+                        target.redbubbleUrl = redbubbleUrl;
                         target.title_ar = titleAr;
                         target.tags_ar = parsedTagsAr;
                         target.desc_ar = descAr;

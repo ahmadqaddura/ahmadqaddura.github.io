@@ -466,6 +466,39 @@ footer {
     color: #fff;
 }
 
+.cartoon-buy-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 12px;
+}
+
+.purchase-btn-rb {
+    background: var(--accent-red);
+    border-color: var(--accent-red);
+    color: #fff;
+}
+
+.purchase-btn-rb:hover {
+    background: #7A1414;
+    border-color: #7A1414;
+    color: #fff;
+}
+
+.license-inline-link {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--ink-gray);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    padding: 6px 4px;
+    transition: color 0.18s ease;
+}
+
+.license-inline-link:hover {
+    color: var(--ink-black);
+}
+
 .share-bar {
     display: flex;
     align-items: center;

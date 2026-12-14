@@ -232,6 +232,21 @@ def load_cartoons():
                         else:
                             desc = "\n".join(rest).strip()
 
+        store_url = ""
+        redbubble_url = ""
+        if desc:
+            cleaned_lines = []
+            for ln in desc.splitlines():
+                m_st = re.match(r"^\[\[store:\s*(https?://[^\]]+?)\s*\]\]$", ln.strip(), re.I)
+                m_rb = re.match(r"^\[\[redbubble:\s*(https?://[^\]]+?)\s*\]\]$", ln.strip(), re.I)
+                if m_st:
+                    store_url = m_st.group(1).strip()
+                elif m_rb:
+                    redbubble_url = m_rb.group(1).strip()
+                else:
+                    cleaned_lines.append(ln)
+            desc = "\n".join(cleaned_lines).strip()
+
         w, h = get_image_size(p)
         slug = make_slug(base)
         items.append({
@@ -249,6 +264,8 @@ def load_cartoons():
             "title_ar": title_ar,
             "tags_ar": tags_ar,
             "desc_ar": desc_ar,
+            **({"storeUrl": store_url} if store_url else {}),
+            **({"redbubbleUrl": redbubble_url} if redbubble_url else {}),
         })
 
     # Ensure unique slugs
@@ -327,6 +344,26 @@ def make_thumbnails(items):
     manifest_path.write_text(
         json.dumps(new_manifest, indent=0, sort_keys=True) + "\n", encoding="utf-8"
     )
+
+
+def build_cartoon_buy_actions(c, lang: str = "en") -> str:
+    store_url = (c.get("storeUrl") or "").strip()
+    rb_url = (c.get("redbubbleUrl") or "").strip()
+    if not store_url and not rb_url:
+        if lang == "ar":
+            return '<a href="../store.html" class="purchase-btn" data-no-i18n>شراء أو ترخيص الرسمة &larr;</a>'
+        return '<a href="../store.html" class="purchase-btn">Purchase / License Cartoon &rarr;</a>'
+
+    parts = []
+    if store_url:
+        label = "شراء من المتجر الرسمي &larr;" if lang == "ar" else "Buy in Official Store &rarr;"
+        parts.append(f'<a href="{html.escape(store_url, quote=True)}" target="_blank" rel="noopener" class="purchase-btn" data-no-i18n>{label}</a>')
+    if rb_url:
+        label = "شراء على Redbubble &larr;" if lang == "ar" else "Buy on Redbubble &rarr;"
+        parts.append(f'<a href="{html.escape(rb_url, quote=True)}" target="_blank" rel="noopener" class="purchase-btn purchase-btn-rb" data-no-i18n>{label}</a>')
+    lic_label = "ترخيص للصحافة &larr;" if lang == "ar" else "Press Licensing &rarr;"
+    parts.append(f'<a href="../store.html" class="license-inline-link" data-no-i18n>{lic_label}</a>')
+    return '<div class="cartoon-buy-group">' + "".join(parts) + '</div>'
 
 
 def render_cartoon_page(items, idx: int, lang: str = "en") -> str:
@@ -541,7 +578,7 @@ def render_cartoon_page(items, idx: int, lang: str = "en") -> str:
                 {tags_html}
 
                 <div class="cartoon-actions">
-                    <a href="../store.html" class="purchase-btn">Purchase / License Cartoon &rarr;</a>
+                    {build_cartoon_buy_actions(c, lang)}
                 </div>
             </article>
             {more_html}
