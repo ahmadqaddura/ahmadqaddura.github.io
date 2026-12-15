@@ -3902,23 +3902,23 @@ footer .container {
     direction: ltr;
 }
 
-/* 8b. Fixed Corner Expandable Shop Button (Burgundy Official Store + Red Redbubble) */
+/* 8b. Screen-Edge Docked Expandable Shop Tab (Burgundy Official Store + Red Redbubble) */
 .shop-fab {
     position: fixed;
-    bottom: 20px;
-    left: 20px;
+    bottom: 84px;
+    left: 0;
     z-index: 880;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 10px;
+    gap: 8px;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     transition: opacity 0.25s ease;
 }
 html[dir="rtl"] .shop-fab {
     left: auto;
-    right: 20px;
-    align-items: flex-end;
+    right: 0;
+    align-items: flex-start;
     font-family: 'Markazi Text', 'Inter', sans-serif;
 }
 /* Stay completely out of the way of cookie banner, modals, or fullscreen lightbox */
@@ -3936,25 +3936,35 @@ body:has(.zoom-lightbox.open) .shop-fab {
     background: #141414;
     color: #FAF8F5;
     border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 999px;
-    padding: 10px 17px;
+    border-left: none;
+    border-radius: 0 999px 999px 0;
+    padding: 10px 16px 10px 14px;
     font-family: inherit;
     font-size: 0.84rem;
     font-weight: 600;
     letter-spacing: 0.03em;
     cursor: pointer;
-    box-shadow: 0 8px 24px rgba(20, 20, 20, 0.24);
-    transition: transform 0.25s var(--v2-ease), box-shadow 0.25s var(--v2-ease), background-color 0.22s ease;
+    box-shadow: 4px 6px 20px rgba(20, 20, 20, 0.22);
+    transition: padding 0.24s var(--v2-ease), box-shadow 0.25s var(--v2-ease), background-color 0.22s ease;
 }
 html[dir="rtl"] .shop-fab-trigger {
+    border-left: 1px solid rgba(255, 255, 255, 0.14);
+    border-right: none;
+    border-radius: 999px 0 0 999px;
+    padding: 8px 14px 8px 16px;
     font-size: 1.05rem;
-    padding: 8px 18px;
     letter-spacing: 0;
+    box-shadow: -4px 6px 20px rgba(20, 20, 20, 0.22);
 }
 .shop-fab-trigger:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 28px rgba(20, 20, 20, 0.30);
+    padding-left: 19px;
+    box-shadow: 6px 10px 26px rgba(20, 20, 20, 0.28);
     background: #232323;
+}
+html[dir="rtl"] .shop-fab-trigger:hover {
+    padding-left: 16px;
+    padding-right: 19px;
+    box-shadow: -6px 10px 26px rgba(20, 20, 20, 0.28);
 }
 .shop-fab-trigger svg {
     width: 15px;
@@ -3982,41 +3992,45 @@ html[dir="rtl"] .shop-fab-trigger {
     gap: 8px;
     opacity: 0;
     visibility: hidden;
-    transform: translateY(10px) scale(0.95);
-    transform-origin: bottom left;
-    transition: opacity 0.24s var(--v2-ease), transform 0.28s var(--v2-ease), visibility 0.24s;
+    transform: translateX(-22px);
+    transition: opacity 0.24s var(--v2-ease), transform 0.3s var(--v2-ease), visibility 0.24s;
     pointer-events: none;
 }
 html[dir="rtl"] .shop-fab-menu {
-    align-items: flex-end;
-    transform-origin: bottom right;
+    align-items: flex-start;
+    transform: translateX(22px);
 }
 .shop-fab.is-open .shop-fab-menu {
     opacity: 1;
     visibility: visible;
-    transform: translateY(0) scale(1);
+    transform: translateX(0);
     pointer-events: auto;
 }
 .shop-fab-link {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 10px 18px;
-    border-radius: 999px;
+    padding: 10px 18px 10px 14px;
+    border-radius: 0 999px 999px 0;
     color: #FFFFFF;
     text-decoration: none;
     font-size: 0.84rem;
     font-weight: 600;
     letter-spacing: 0.02em;
     white-space: nowrap;
-    box-shadow: 0 8px 22px rgba(20, 20, 20, 0.20);
+    box-shadow: 4px 6px 20px rgba(20, 20, 20, 0.20);
     border: 1px solid rgba(255, 255, 255, 0.16);
-    transition: transform 0.22s var(--v2-ease), box-shadow 0.22s var(--v2-ease), background-color 0.2s ease;
+    border-left: none;
+    transition: padding 0.22s var(--v2-ease), box-shadow 0.22s var(--v2-ease), background-color 0.2s ease;
 }
 html[dir="rtl"] .shop-fab-link {
+    border-left: 1px solid rgba(255, 255, 255, 0.16);
+    border-right: none;
+    border-radius: 999px 0 0 999px;
+    padding: 8px 14px 8px 18px;
     font-size: 1.04rem;
-    padding: 8px 18px;
     letter-spacing: 0;
+    box-shadow: -4px 6px 20px rgba(20, 20, 20, 0.20);
 }
 .shop-fab-link svg {
     width: 15px;
@@ -4029,8 +4043,13 @@ html[dir="rtl"] .shop-fab-link {
     flex-shrink: 0;
 }
 .shop-fab-link:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 26px rgba(20, 20, 20, 0.26);
+    padding-left: 20px;
+    box-shadow: 6px 10px 24px rgba(20, 20, 20, 0.26);
+}
+html[dir="rtl"] .shop-fab-link:hover {
+    padding-left: 18px;
+    padding-right: 20px;
+    box-shadow: -6px 10px 24px rgba(20, 20, 20, 0.26);
 }
 /* Official Store — Rich Burgundy (خمري) */
 .shop-fab-store {
@@ -4048,24 +4067,27 @@ html[dir="rtl"] .shop-fab-link {
 }
 @media (max-width: 600px) {
     .shop-fab {
-        bottom: 14px;
-        left: 14px;
+        bottom: 68px;
+        left: 0;
     }
     html[dir="rtl"] .shop-fab {
         left: auto;
-        right: 14px;
+        right: 0;
     }
     .shop-fab-trigger {
-        padding: 9px 15px;
+        padding: 9px 14px 9px 12px;
         font-size: 0.8rem;
     }
     .shop-fab-link {
-        padding: 9px 15px;
+        padding: 9px 15px 9px 12px;
         font-size: 0.8rem;
     }
-    html[dir="rtl"] .shop-fab-trigger,
+    html[dir="rtl"] .shop-fab-trigger {
+        padding: 7px 12px 7px 14px;
+        font-size: 0.92rem;
+    }
     html[dir="rtl"] .shop-fab-link {
-        padding: 7px 14px;
+        padding: 7px 12px 7px 15px;
         font-size: 0.92rem;
     }
 }
