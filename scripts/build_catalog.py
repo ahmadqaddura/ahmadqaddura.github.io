@@ -486,7 +486,7 @@ def render_cartoon_page(items, idx: int, lang: str = "en") -> str:
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="/i18n.js?v=20261214-1"></script>
     <script src="/analytics.js" defer></script>
-    <script src="/motion.js?v=20261214-v2d" defer></script>
+    <script src="/motion.js?v=20261215-v2g" defer></script>
     <title>{title_esc} — Ahmad Qaddura</title>{title_ar_meta}
     <meta name="description" content="{desc_meta_esc}">
     <link rel="canonical" href="{canonical}">
@@ -514,7 +514,7 @@ def render_cartoon_page(items, idx: int, lang: str = "en") -> str:
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Markazi+Text:wght@600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=20261214-v2f">
+    <link rel="stylesheet" href="/style.css?v=20261215-v2g">
 </head>
 <body>
     <header>
@@ -995,7 +995,7 @@ def render_project_page(projects, idx: int, lang: str = "en") -> str:
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="/i18n.js?v=20261214-1"></script>
     <script src="/analytics.js" defer></script>
-    <script src="/motion.js?v=20261214-v2d" defer></script>
+    <script src="/motion.js?v=20261215-v2g" defer></script>
     <title>{title_esc} — Ahmad Qaddura</title>
     <meta name="description" content="{desc_meta_esc}">
     <link rel="canonical" href="{canonical}">
@@ -1023,7 +1023,7 @@ def render_project_page(projects, idx: int, lang: str = "en") -> str:
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Markazi+Text:wght@600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=20261214-v2f">
+    <link rel="stylesheet" href="/style.css?v=20261215-v2g">
 </head>
 <body>
     <header>
@@ -1422,7 +1422,7 @@ def arabize(doc: str, en_url: str, ar_url: str, title: str = None, description: 
         doc = set_meta(doc, "name", "twitter:description", description)
     if 'property="og:locale"' not in doc:
         doc = re.sub(r'(<meta property="og:type"[^>]*>)', r'\1\n    <meta property="og:locale" content="ar_AR">', doc, count=1)
-    doc = doc.replace('<link rel="stylesheet" href="/style.css?v=20261214-v2f', AR_FONTS + '\n    <link rel="stylesheet" href="/style.css?v=20261214-v2f', 1)
+    doc = doc.replace('<link rel="stylesheet" href="/style.css?v=20261215-v2g', AR_FONTS + '\n    <link rel="stylesheet" href="/style.css?v=20261215-v2g', 1)
     return translate_static_html(doc)
 
 
