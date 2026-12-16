@@ -160,10 +160,6 @@
         "More from Press & Projects": "المزيد من الصحافة والمشاريع",
 
         // Store
-        "Make a donation": "قدّم تبرّعاً",
-        "Donate on Ko-fi →": "تبرّع عبر Ko-fi ←",
-        "Your support helps me make more editorial cartoons! Thank you!": "دعمك يساعدني على رسم المزيد من الكاريكاتير الصحفي! شكراً لك!",
-        "Custom": "مبلغ آخر",
         "Official Online Store": "المتجر الرسمي",
         "Please read before ordering": "يُرجى القراءة قبل الطلب",
         "Printing, Shipping & Customer Service by Fourthwall": "الطباعة والشحن وخدمة الزبائن عن طريق Fourthwall",

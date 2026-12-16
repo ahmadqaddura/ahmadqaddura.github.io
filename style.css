@@ -3333,66 +3333,6 @@ html.lang-ar .form-status.error {
 :where(body.page-store) .store-notice-more p { margin-top: 0; }
 :where(body.page-store) .store-notice-more + .editorial-btn { display: table; }
 
-/* Home: donation card (Ko-fi) */
-.support-card {
-    max-width: 640px;
-    margin: 0 auto;
-    padding: 40px 32px 36px;
-    text-align: center;
-    border: 1px solid var(--border-line);
-    border-top: 4px solid var(--accent-red);
-}
-.support-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.85rem;
-    font-weight: 700;
-    margin: 0 0 14px;
-}
-.support-lead {
-    margin: 0 auto 10px;
-    max-width: 480px;
-    line-height: 1.65;
-    color: var(--ink-gray);
-}
-.support-thanks {
-    margin: 0 auto;
-    max-width: 480px;
-    line-height: 1.65;
-    color: var(--ink-gray);
-}
-.support-amounts {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    margin: 26px 0 22px;
-}
-.support-amount {
-    min-width: 88px;
-    padding: 12px 20px;
-    border: 1px solid #111;
-    background: #fff;
-    color: #111;
-    font-weight: 600;
-    font-size: 1rem;
-    text-decoration: none;
-    transition: all 0.2s ease;
-}
-.support-amount:hover {
-    background: var(--accent-red);
-    border-color: var(--accent-red);
-    color: #fff;
-}
-.support-cta {
-    padding: 14px 32px;
-    font-size: 1rem;
-}
-@media (max-width: 600px) {
-    .support-card { padding: 30px 18px 28px; }
-    .support-title { font-size: 1.55rem; }
-    .support-amount { flex: 1 1 40%; min-width: 0; }
-}
-
 /* Cookie Consent Banner (GDPR — GA4) */
 .cookie-banner {
     position: fixed;
@@ -3629,8 +3569,7 @@ nav a::after {
 .story-shop-btn,
 .req-submit-btn,
 .clear-filter-btn,
-:where(body.page-about) .contact-btn,
-.support-amount {
+:where(body.page-about) .contact-btn {
     border-radius: var(--v2-radius-btn);
     transition:
         background-color 0.26s var(--v2-ease),
@@ -3643,8 +3582,7 @@ nav a::after {
 .purchase-btn:hover,
 .story-shop-btn:hover,
 .req-submit-btn:hover:not(:disabled),
-:where(body.page-about) .contact-btn:not(:disabled):hover,
-.support-amount:hover {
+:where(body.page-about) .contact-btn:not(:disabled):hover {
     transform: translateY(-2px);
     box-shadow: var(--v2-shadow-btn-red);
 }
@@ -3882,7 +3820,6 @@ nav a::after {
 .req-modal,
 :where(body.page-about) .contact-card,
 :where(body.page-store) .store-notice,
-.support-card,
 .cookie-banner {
     border-radius: var(--v2-radius-panel);
     box-shadow: var(--v2-shadow-md);

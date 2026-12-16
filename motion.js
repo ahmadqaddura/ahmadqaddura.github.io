@@ -40,7 +40,6 @@
         ".story-cover-fig",
         ".contact-card",
         ".store-notice",
-        ".support-card",
         ".cartoon-stage",
         ".more-item",
         ".artist-portrait"
