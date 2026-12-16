@@ -91,6 +91,7 @@
         "From the Shop": "من المتجر",
         "Cartoons on apparel, mugs & prints • Printed & shipped worldwide": "رسومات على الملابس والأكواب والمطبوعات • طباعة وشحن إلى كل أنحاء العالم",
         "Visit Full Store →": "زيارة المتجر كاملاً ←",
+        "Visit Official Store →": "زيارة المتجر الرسمي ←",
         "View & Buy →": "عرض وشراء ←",
         "Also on Redbubble": "متوفر أيضاً على Redbubble",
         "Stickers, posters, mugs, apparel & official Fan Art • Shipped worldwide by Redbubble": "ملصقات، بوسترات، أكواب، ملابس وأعمال Fan Art مرخّصة • شحن عالمي عبر Redbubble",

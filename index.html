@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="/i18n.js?v=20261214-1"></script>
+    <script src="/i18n.js?v=20261216-1"></script>
     <script src="/analytics.js" defer></script>
     <script src="/motion.js?v=20261215-v2g" defer></script>
     <title>Ahmad Qaddura — Editorial Cartoonist &amp; Satirical Illustrator</title>
@@ -61,7 +61,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Markazi+Text:wght@600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=20261215-v2h">
+    <link rel="stylesheet" href="/style.css?v=20261216-v2i">
 </head>
 <body class="page-home">
 
@@ -110,7 +110,7 @@
             <div class="shop-preview-grid" id="home-shop-grid"></div>
 
             <div class="center-action">
-                <a href="store.html" class="editorial-btn">Visit Full Store &rarr;</a>
+                <a href="https://shop.ahmadqaddura.com" target="_blank" rel="noopener" class="editorial-btn">Visit Official Store &rarr;</a>
             </div>
         </section>
 
@@ -312,38 +312,90 @@
         (async function loadHomeShopPreview() {
             const TOKEN = "ptkn_91ae9a45-4678-4533-8f20-d6a4fe4c3c77";
             const SHOP_BASE = "https://shop.ahmadqaddura.com";
+            const API_BASE = "https://storefront-api.fourthwall.com/v1";
             const section = document.getElementById("home-shop-section");
             const grid = document.getElementById("home-shop-grid");
+            const isAr = document.documentElement.lang === "ar" || document.documentElement.dir === "rtl";
+
+            // 2 Black Heavyweight T-Shirts + 2 White Glossy Mugs (4 distinct editorial cartoons)
+            const FEATURED_SLUGS = [
+                "division-of-labor-heavyweight-t-shirt",
+                "leave-the-box-white-glossy-mug",
+                "why-do-we-live-in-a-tent-heavyweight-t-shirt",
+                "danger-white-glossy-mug"
+            ];
 
             function formatPrice(p) {
                 if (!p || typeof p.value !== "number") return "";
                 try {
-                    return new Intl.NumberFormat(undefined, { style: "currency", currency: p.currency || "EUR" }).format(p.value);
+                    return new Intl.NumberFormat(undefined, { style: "currency", currency: p.currency || "USD" }).format(p.value);
                 } catch (_) {
                     return `${p.value.toFixed(2)} ${p.currency || ""}`.trim();
                 }
             }
 
-            try {
-                const res = await fetch(`https://storefront-api.fourthwall.com/v1/collections/all/products?storefront_token=${TOKEN}&size=6`);
-                if (!res.ok) return;
-                const data = await res.json();
-                const items = (data.results || []).filter(p => !p.state || p.state.type !== "SOLD_OUT").slice(0, 3);
-                if (!items.length) return;
+            function splitProductName(name, isMug) {
+                const raw = String(name || "").trim();
+                const parts = raw.split(/\s+[-–—]\s+/);
+                const shortTitle = parts.length > 1 ? parts.slice(0, -1).join(" - ").trim() : raw;
+                const kicker = isMug
+                    ? (isAr ? "كوب سيراميك" : "White Glossy Mug")
+                    : (isAr ? "تيشيرت أسود" : "Black T-Shirt");
+                return { shortTitle, kicker };
+            }
 
-                grid.innerHTML = items.map(p => {
+            try {
+                const [teesRes, mugsRes] = await Promise.all([
+                    fetch(`${API_BASE}/collections/heavyweight-t-shirt/products?storefront_token=${TOKEN}&size=20`),
+                    fetch(`${API_BASE}/collections/white-glossy-mug/products?storefront_token=${TOKEN}&size=20`)
+                ]);
+                const tees = teesRes.ok ? ((await teesRes.json()).results || []).filter(p => !p.state || p.state.type !== "SOLD_OUT") : [];
+                const mugs = mugsRes.ok ? ((await mugsRes.json()).results || []).filter(p => !p.state || p.state.type !== "SOLD_OUT") : [];
+
+                const bySlug = new Map();
+                tees.forEach(p => bySlug.set(p.slug, { p, isMug: false }));
+                mugs.forEach(p => bySlug.set(p.slug, { p, isMug: true }));
+
+                const picked = [];
+                const usedSlugs = new Set();
+                for (const slug of FEATURED_SLUGS) {
+                    if (bySlug.has(slug)) {
+                        picked.push(bySlug.get(slug));
+                        usedSlugs.add(slug);
+                    }
+                }
+                // Fallback if a featured item ever sells out: keep 2 tees + 2 mugs balanced
+                const fallbackPool = [
+                    ...tees.map(p => ({ p, isMug: false })),
+                    ...mugs.map(p => ({ p, isMug: true }))
+                ];
+                for (const entry of fallbackPool) {
+                    if (picked.length >= 4) break;
+                    if (!usedSlugs.has(entry.p.slug)) {
+                        picked.push(entry);
+                        usedSlugs.add(entry.p.slug);
+                    }
+                }
+                if (!picked.length) return;
+
+                const ctaLabel = isAr ? "عرض وشراء &larr;" : "View &amp; Buy &rarr;";
+                grid.innerHTML = picked.map(({ p, isMug }) => {
                     const img = (p.images && p.images[0] && p.images[0].url)
                         || (p.variants && p.variants[0] && p.variants[0].images && p.variants[0].images[0] && p.variants[0].images[0].url)
                         || "";
                     const priceObj = p.price || (p.variants && p.variants[0] && p.variants[0].unitPrice);
                     const productUrl = p.slug ? `${SHOP_BASE}/products/${encodeURIComponent(p.slug)}` : SHOP_BASE;
+                    const { shortTitle, kicker } = splitProductName(p.name, isMug);
                     return `
                         <a href="${escHtml(productUrl)}" target="_blank" rel="noopener" class="shop-card">
                             <div class="shop-frame">${img ? `<img src="${escHtml(img)}" alt="${escHtml(p.name)}" loading="lazy">` : ""}</div>
-                            <div class="shop-title">${escHtml(p.name)}</div>
-                            <div class="shop-meta">
-                                <span class="shop-price">${escHtml(formatPrice(priceObj))}</span>
-                                <span class="shop-cta">View &amp; Buy &rarr;</span>
+                            <div class="shop-info">
+                                <span class="shop-kicker">${escHtml(kicker)}</span>
+                                <div class="shop-title" dir="auto">${escHtml(shortTitle)}</div>
+                                <div class="shop-meta">
+                                    <span class="shop-price">${escHtml(formatPrice(priceObj))}</span>
+                                    <span class="shop-cta">${ctaLabel}</span>
+                                </div>
                             </div>
                         </a>
                     `;
