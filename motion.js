@@ -136,47 +136,72 @@
         mo.observe(main, { childList: true, subtree: true });
     }
 
-    // 3. Fixed corner Shop button that expands into Official Store (burgundy) + Redbubble (red)
-    function initShopFab() {
-        if (document.getElementById("aq-shop-fab")) return;
+    // 3. Top-left header Store Launcher button + dropdown panel (Official Store + Redbubble)
+    function initStoreLauncher() {
+        if (document.getElementById("aq-store-launcher")) return;
+        const header = document.querySelector("header");
+        if (!header) return;
+
         const html = document.documentElement;
         const isAr = html.lang === "ar" || html.dir === "rtl" || html.classList.contains("lang-ar");
+        const storePageHref = isAr ? "/ar/store.html" : "/store.html";
 
-        const triggerText = isAr ? "المتجر" : "Shop";
-        const storeText = isAr ? "المتجر الرسمي ←" : "Official Store →";
-        const rbText = isAr ? "Redbubble ←" : "Redbubble →";
-        const ariaLabel = isAr ? "فتح روابط المتاجر" : "Open store links";
+        const label = isAr ? "المتاجر" : "Shop";
+        const heading = isAr ? "المتاجر الرسمية" : "Official Shops";
+        const fwTitle = isAr ? "المتجر الرسمي" : "Official Store";
+        const fwSub = "shop.ahmadqaddura.com";
+        const rbTitle = "Redbubble";
+        const rbSub = isAr ? "ملصقات، أكواب، بوسترات وFan Art" : "Stickers, mugs, posters & Fan Art";
+        const allText = isAr ? "صفحة المتجر بالموقع ←" : "View Store page →";
+        const ariaLabel = isAr ? "فتح قائمة المتاجر" : "Open stores menu";
 
         const wrap = document.createElement("div");
-        wrap.id = "aq-shop-fab";
-        wrap.className = "shop-fab";
+        wrap.id = "aq-store-launcher";
+        wrap.className = "store-launcher";
         wrap.setAttribute("data-no-i18n", "");
         wrap.innerHTML =
-            '<div class="shop-fab-menu" id="aq-shop-fab-menu" aria-hidden="true">' +
-                '<a href="https://shop.ahmadqaddura.com" target="_blank" rel="noopener" class="shop-fab-link shop-fab-store">' +
-                    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>' +
-                    '<span>' + storeText + '</span>' +
+            '<button type="button" class="store-launcher-btn" id="aq-sl-btn" aria-expanded="false" aria-controls="aq-sl-panel" aria-label="' + ariaLabel + '">' +
+                '<svg class="sl-dots" viewBox="0 0 16 16" aria-hidden="true">' +
+                    '<circle cx="3" cy="3" r="1.35"/><circle cx="8" cy="3" r="1.35"/><circle cx="13" cy="3" r="1.35"/>' +
+                    '<circle cx="3" cy="8" r="1.35"/><circle cx="8" cy="8" r="1.35"/><circle cx="13" cy="8" r="1.35"/>' +
+                    '<circle cx="3" cy="13" r="1.35"/><circle cx="8" cy="13" r="1.35"/><circle cx="13" cy="13" r="1.35"/>' +
+                '</svg>' +
+                '<span>' + label + '</span>' +
+            '</button>' +
+            '<div class="store-launcher-panel" id="aq-sl-panel" role="menu" aria-hidden="true">' +
+                '<div class="sl-heading">' + heading + '</div>' +
+                '<a href="https://shop.ahmadqaddura.com" target="_blank" rel="noopener" class="sl-item" role="menuitem">' +
+                    '<span class="sl-badge sl-badge-fw" aria-hidden="true">' +
+                        '<svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>' +
+                    '</span>' +
+                    '<span class="sl-text">' +
+                        '<span class="sl-title">' + fwTitle + '</span>' +
+                        '<span class="sl-sub" dir="ltr">' + fwSub + '</span>' +
+                    '</span>' +
                 '</a>' +
-                '<a href="https://www.redbubble.com/people/ahmadqaddura/shop" target="_blank" rel="noopener" class="shop-fab-link shop-fab-rb">' +
-                    '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 15.5v-7h3a2 2 0 0 1 0 4h-3m3 0 2.5 3"/></svg>' +
-                    '<span>' + rbText + '</span>' +
+                '<a href="https://www.redbubble.com/people/ahmadqaddura/shop" target="_blank" rel="noopener" class="sl-item" role="menuitem">' +
+                    '<span class="sl-badge sl-badge-rb" aria-hidden="true">' +
+                        '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 15.5v-7h3a2 2 0 0 1 0 4h-3m3 0 2.5 3"/></svg>' +
+                    '</span>' +
+                    '<span class="sl-text">' +
+                        '<span class="sl-title">' + rbTitle + '</span>' +
+                        '<span class="sl-sub">' + rbSub + '</span>' +
+                    '</span>' +
                 '</a>' +
-            '</div>' +
-            '<button type="button" class="shop-fab-trigger" id="aq-shop-fab-btn" aria-expanded="false" aria-controls="aq-shop-fab-menu" aria-label="' + ariaLabel + '">' +
-                '<svg class="shop-fab-bag" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>' +
-                '<span>' + triggerText + '</span>' +
-                '<svg class="shop-fab-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>' +
-            '</button>';
+                '<div class="sl-foot">' +
+                    '<a href="' + storePageHref + '" class="sl-all-link">' + allText + '</a>' +
+                '</div>' +
+            '</div>';
 
-        document.body.appendChild(wrap);
+        header.appendChild(wrap);
 
-        const btn = wrap.querySelector("#aq-shop-fab-btn");
-        const menu = wrap.querySelector("#aq-shop-fab-menu");
+        const btn = wrap.querySelector("#aq-sl-btn");
+        const panel = wrap.querySelector("#aq-sl-panel");
 
         function setOpen(open) {
             wrap.classList.toggle("is-open", open);
             btn.setAttribute("aria-expanded", open ? "true" : "false");
-            menu.setAttribute("aria-hidden", open ? "false" : "true");
+            panel.setAttribute("aria-hidden", open ? "false" : "true");
         }
 
         btn.addEventListener("click", function (e) {
@@ -201,7 +226,7 @@
     function boot() {
         initStickyNav();
         initScrollReveal();
-        initShopFab();
+        initStoreLauncher();
     }
 
     if (document.readyState === "loading") {
@@ -210,3 +235,4 @@
         boot();
     }
 })();
+
