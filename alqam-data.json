@@ -142,5 +142,39 @@
         "published": "2026-12-02"
       }
     ]
+  },
+  "english": {
+    "channelId": "UCUlTuTrdrL_4RYKddssI-nw",
+    "handle": "@AlqamEnglish",
+    "url": "https://www.youtube.com/@AlqamEnglish",
+    "videos": [
+      {
+        "id": "qBw7d6tq54s",
+        "title": "WAS $10, NOW $2! The Fakest Sale Ever | Alqam English",
+        "published": "2026-12-15"
+      },
+      {
+        "id": "Pf23BZnrG6w",
+        "title": "The Crooked Painting | Alqam English",
+        "published": "2026-12-14"
+      },
+      {
+        "id": "m7kEUcZwGe0",
+        "title": "Nothing Ever Happens Here… 😇💥 | Welcome to Alqam English",
+        "published": "2026-12-12"
+      }
+    ],
+    "shorts": [
+      {
+        "id": "KTO7unDxXbw",
+        "title": "He Took FREE Samples in 3 Disguises… 😂🧁 | Alqam Ep. 2 #amimation",
+        "published": "2026-12-12"
+      },
+      {
+        "id": "VS3mjVOjoMk",
+        "title": "She Gave Him Too Much Money… What Would You Do? 🍋 | Alqam Ep. 1",
+        "published": "2026-12-11"
+      }
+    ]
   }
 }

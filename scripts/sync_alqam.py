@@ -89,6 +89,14 @@ def main():
             }
         }
 
+    data.setdefault("english", {
+        "channelId": "UCUlTuTrdrL_4RYKddssI-nw",
+        "handle": "@AlqamEnglish",
+        "url": "https://www.youtube.com/@AlqamEnglish",
+        "videos": [],
+        "shorts": [],
+    })
+
     if "arabic" in data and data["arabic"].get("channelId"):
         sync_channel(data["arabic"], seed_shorts=SEED_ARABIC_SHORTS)
     if "english" in data and data["english"].get("channelId"):
@@ -99,7 +107,8 @@ def main():
         encoding="utf-8",
     )
     ar = data["arabic"]
-    print(f"Synced Alqam Arabic: {len(ar['videos'])} videos, {len(ar['shorts'])} shorts -> {DATA_FILE.name}")
+    en = data["english"]
+    print(f"Synced Alqam Arabic: {len(ar['videos'])} videos, {len(ar['shorts'])} shorts | Alqam English: {len(en['videos'])} videos, {len(en['shorts'])} shorts -> {DATA_FILE.name}")
 
 
 if __name__ == "__main__":

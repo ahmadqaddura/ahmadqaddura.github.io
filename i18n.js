@@ -85,6 +85,7 @@
         "Alqam English": "Alqam English",
         "Soon": "قريباً",
         "YouTube Channel • @Alqam-Arabic": "قناة يوتيوب • @Alqam-Arabic",
+        "YouTube Channel • @AlqamEnglish": "قناة يوتيوب • @AlqamEnglish",
         "Subscribe on YouTube →": "اشترك على يوتيوب ←",
         "Episodes & Videos": "الحلقات والفيديوهات",
         "Shorts & Reels": "شورتس / ريلز",

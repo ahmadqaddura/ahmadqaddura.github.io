@@ -533,7 +533,7 @@ def render_cartoon_page(items, idx: int, lang: str = "en") -> str:
                     <button type="button" class="nav-drop-trigger" aria-expanded="false" aria-haspopup="true">Alqam <span class="nav-drop-caret" aria-hidden="true">&#9662;</span></button>
                     <div class="nav-drop-menu" role="menu">
                         <a href="../alqam-arabic.html" role="menuitem">Alqam Arabic</a>
-                        <span class="nav-drop-soon" role="menuitem" aria-disabled="true">Alqam English <em class="nav-soon-badge">Soon</em></span>
+                        <a href="../alqam-english.html" role="menuitem">Alqam English</a>
                     </div>
                 </div>
                 <a href="../store.html">Store</a>
@@ -1049,7 +1049,7 @@ def render_project_page(projects, idx: int, lang: str = "en") -> str:
                     <button type="button" class="nav-drop-trigger" aria-expanded="false" aria-haspopup="true">Alqam <span class="nav-drop-caret" aria-hidden="true">&#9662;</span></button>
                     <div class="nav-drop-menu" role="menu">
                         <a href="../alqam-arabic.html" role="menuitem">Alqam Arabic</a>
-                        <span class="nav-drop-soon" role="menuitem" aria-disabled="true">Alqam English <em class="nav-soon-badge">Soon</em></span>
+                        <a href="../alqam-english.html" role="menuitem">Alqam English</a>
                     </div>
                 </div>
                 <a href="../store.html">Store</a>
@@ -1281,6 +1281,7 @@ def write_sitemap(items, projects):
         (f"{SITE_URL}/gallery.html", None, "weekly", "0.9"),
         (f"{SITE_URL}/projects.html", None, "weekly", "0.85"),
         (f"{SITE_URL}/alqam-arabic.html", None, "weekly", "0.85"),
+        (f"{SITE_URL}/alqam-english.html", None, "weekly", "0.85"),
         (f"{SITE_URL}/store.html", None, "monthly", "0.8"),
         (f"{SITE_URL}/about.html", None, "monthly", "0.8"),
     ]
@@ -1319,6 +1320,7 @@ AR_PAGES = {
     "gallery.html": "المعرض الكامل لرسوم الكاريكاتير الصحفي والسياسي لأحمد قدورة: فلسطين وسوريا والسويد وقضايا العالم.",
     "projects.html": "الصحافة والكتب والمشاريع: منشورات ومشاركات رسام الكاريكاتير أحمد قدورة.",
     "alqam-arabic.html": "شاهد حلقات قناة علقم بالعربية، أفلام الكوميديا السوداء الصامتة، والريلز القصيرة لأحمد قدورة.",
+    "alqam-english.html": "شاهد حلقات قناة Alqam English بالإنجليزية، أفلام الكوميديا السوداء الصامتة، والريلز القصيرة لأحمد قدورة.",
     "store.html": "تسوّق رسوم أحمد قدورة مطبوعة على الملابس والأكواب والملصقات، واحصل على تراخيص النشر للصحف والكتب والمؤسسات.",
     "about.html": "السيرة الذاتية والمنشورات والكتب ووسائل التواصل مع رسام الكاريكاتير الفلسطيني السويدي أحمد قدورة.",
     "cartoon.html": "",
