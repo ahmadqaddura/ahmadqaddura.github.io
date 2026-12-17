@@ -91,6 +91,7 @@
         "Now Playing": "قيد التشغيل الآن",
         "Watch on YouTube →": "شاهد على يوتيوب ←",
         "All Episodes": "قائمة الحلقات",
+        "All Shorts & Reels": "قائمة الشورتس والريلز",
         "Store": "المتجر",
         "About & Contact": "عني والتواصل",
 

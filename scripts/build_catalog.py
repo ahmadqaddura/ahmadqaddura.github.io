@@ -1438,7 +1438,7 @@ def arabize(doc: str, en_url: str, ar_url: str, title: str = None, description: 
         doc = set_meta(doc, "name", "twitter:description", description)
     if 'property="og:locale"' not in doc:
         doc = re.sub(r'(<meta property="og:type"[^>]*>)', r'\1\n    <meta property="og:locale" content="ar_AR">', doc, count=1)
-    doc = doc.replace('<link rel="stylesheet" href="/style.css?v=20261217-v4', AR_FONTS + '\n    <link rel="stylesheet" href="/style.css?v=20261217-v4', 1)
+    doc = doc.replace('<link rel="stylesheet" href="/style.css', AR_FONTS + '\n    <link rel="stylesheet" href="/style.css', 1)
     return translate_static_html(doc)
 
 

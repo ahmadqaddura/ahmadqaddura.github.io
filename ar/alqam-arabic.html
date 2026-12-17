@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="/i18n.js?v=20261217-v4"></script>
+    <script src="/i18n.js?v=20261217-v5"></script>
     <script src="/analytics.js" defer></script>
     <script src="/motion.js?v=20261217-v4" defer></script>
     <title>علقم بالعربي — أحمد قدورة</title>
@@ -26,7 +26,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Markazi+Text:wght@600&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=20261217-v4">
+    <link rel="stylesheet" href="/style.css?v=20261217-v5">
 </head>
 <body class="page-alqam">
 
@@ -119,36 +119,48 @@
                 </div>
             </div>
 
-            <!-- Panel 2: Vertical Shorts / Reels Grid -->
+            <!-- Panel 2: YouTube-Style Shorts Theater Player + Side Playlist -->
             <div id="panel-shorts" class="alqam-panel" role="tabpanel" aria-labelledby="tab-shorts" hidden>
-                <div class="alqam-shorts-grid" id="alqam-shorts-grid"></div>
+                <div class="alqam-theater alqam-theater-shorts">
+                    <div class="alqam-stage-col">
+                        <div class="alqam-short-stage" id="alqam-short-stage">
+                            <div class="alqam-short-player-frame">
+                                <iframe
+                                    id="alqam-short-iframe"
+                                    title="Alqam Arabic Short Player"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerpolicy="strict-origin-when-cross-origin"
+                                    allowfullscreen>
+                                </iframe>
+                            </div>
+                        </div>
+                        <div class="alqam-now-playing" id="alqam-short-now-playing">
+                            <div class="alqam-now-meta">
+                                <span class="alqam-now-badge">قيد التشغيل الآن</span>
+                                <span class="alqam-now-date" id="alqam-short-date"></span>
+                            </div>
+                            <h3 class="alqam-now-title" id="alqam-short-title" dir="auto"></h3>
+                            <div class="alqam-short-controls">
+                                <a href="https://www.youtube.com/@Alqam-Arabic/shorts" target="_blank" rel="noopener" class="alqam-yt-link" id="alqam-short-yt">شاهد على يوتيوب ←</a>
+                                <div class="alqam-short-pager" data-no-i18n>
+                                    <button type="button" class="alqam-pager-btn" id="alqam-short-prev">&larr; Previous</button>
+                                    <button type="button" class="alqam-pager-btn" id="alqam-short-next">Next &rarr;</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <aside class="alqam-playlist-col alqam-playlist-shorts" aria-label="قائمة الشورتس والريلز">
+                        <div class="alqam-playlist-head">
+                            <h3>قائمة الشورتس والريلز</h3>
+                            <span class="alqam-playlist-total" id="alqam-shorts-total"></span>
+                        </div>
+                        <div class="alqam-playlist-list" id="alqam-shorts-playlist"></div>
+                    </aside>
+                </div>
             </div>
         </section>
     </main>
-
-    <!-- Shorts Lightbox Player Modal -->
-    <div class="alqam-short-modal" id="alqam-short-modal" role="dialog" aria-modal="true" aria-hidden="true" data-no-i18n>
-        <div class="alqam-short-dialog">
-            <div class="alqam-short-head">
-                <h3 class="alqam-short-modal-title" id="alqam-short-modal-title" dir="auto"></h3>
-                <button type="button" class="alqam-short-close" id="alqam-short-close" aria-label="Close">&times;</button>
-            </div>
-            <div class="alqam-short-frame">
-                <iframe
-                    id="alqam-short-iframe"
-                    title="Alqam Arabic Short Player"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerpolicy="strict-origin-when-cross-origin"
-                    allowfullscreen>
-                </iframe>
-            </div>
-            <div class="alqam-short-foot">
-                <button type="button" class="alqam-short-nav" id="alqam-short-prev">السابق →</button>
-                <a href="https://www.youtube.com/@Alqam-Arabic/shorts" target="_blank" rel="noopener" class="alqam-yt-link" id="alqam-short-yt">شاهد على يوتيوب ←</a>
-                <button type="button" class="alqam-short-nav" id="alqam-short-next">التالي ←</button>
-            </div>
-        </div>
-    </div>
 
     <footer>
         <div class="container">
@@ -179,32 +191,33 @@
             const panelShorts = document.getElementById("panel-shorts");
             const countVideos = document.getElementById("count-videos");
             const countShorts = document.getElementById("count-shorts");
+
             const mainIframe = document.getElementById("alqam-main-iframe");
             const nowTitle = document.getElementById("alqam-now-title");
             const nowDate = document.getElementById("alqam-now-date");
             const ytWatch = document.getElementById("alqam-yt-watch");
             const playlistEl = document.getElementById("alqam-playlist-list");
             const playlistTotal = document.getElementById("alqam-playlist-total");
-            const shortsGrid = document.getElementById("alqam-shorts-grid");
 
-            const shortModal = document.getElementById("alqam-short-modal");
             const shortIframe = document.getElementById("alqam-short-iframe");
-            const shortTitleEl = document.getElementById("alqam-short-modal-title");
+            const shortTitleEl = document.getElementById("alqam-short-title");
+            const shortDateEl = document.getElementById("alqam-short-date");
             const shortYtEl = document.getElementById("alqam-short-yt");
-            const shortClose = document.getElementById("alqam-short-close");
             const shortPrev = document.getElementById("alqam-short-prev");
             const shortNext = document.getElementById("alqam-short-next");
+            const shortsPlaylistEl = document.getElementById("alqam-shorts-playlist");
+            const shortsTotal = document.getElementById("alqam-shorts-total");
 
             if (isAr) {
                 shortPrev.innerHTML = "&rarr; السابق";
                 shortNext.innerHTML = "التالي &larr;";
-                shortYtEl.innerHTML = "شاهد على يوتيوب &larr;";
             }
 
             let videos = [];
             let shorts = [];
-            let activeVideoId = "";
-            let activeShortIdx = -1;
+            let activeVideoIdx = 0;
+            let activeShortIdx = 0;
+            let currentTab = "videos";
 
             function esc(s) {
                 return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
@@ -221,23 +234,10 @@
                 return isAr ? `${day} ${monthsAr[mIdx] || parts[1]} ${parts[0]}` : `${day} ${monthsEn[mIdx] || parts[1]} ${parts[0]}`;
             }
 
-            function switchTab(which) {
-                const isVid = which === "videos";
-                tabVideos.classList.toggle("active", isVid);
-                tabVideos.setAttribute("aria-selected", isVid ? "true" : "false");
-                tabShorts.classList.toggle("active", !isVid);
-                tabShorts.setAttribute("aria-selected", !isVid ? "true" : "false");
-                panelVideos.hidden = !isVid;
-                panelShorts.hidden = isVid;
-            }
-
-            tabVideos.addEventListener("click", () => switchTab("videos"));
-            tabShorts.addEventListener("click", () => switchTab("shorts"));
-
             function selectVideo(idx, autoplay) {
                 const v = videos[idx];
                 if (!v) return;
-                activeVideoId = v.id;
+                activeVideoIdx = idx;
                 const ap = autoplay ? "&autoplay=1" : "";
                 mainIframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?rel=0&modestbranding=1${ap}`;
                 nowTitle.textContent = v.title;
@@ -250,37 +250,48 @@
                 });
             }
 
-            function openShort(idx) {
-                if (idx < 0 || idx >= shorts.length) return;
-                activeShortIdx = idx;
+            function selectShort(idx, autoplay) {
                 const s = shorts[idx];
+                if (!s) return;
+                activeShortIdx = idx;
+                const ap = autoplay ? "&autoplay=1" : "";
+                shortIframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(s.id)}?rel=0&modestbranding=1${ap}`;
                 shortTitleEl.textContent = s.title;
-                shortIframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(s.id)}?rel=0&modestbranding=1&autoplay=1`;
+                shortDateEl.textContent = fmtDate(s.published);
                 shortYtEl.href = `https://www.youtube.com/shorts/${encodeURIComponent(s.id)}`;
                 shortPrev.disabled = idx === 0;
                 shortNext.disabled = idx === shorts.length - 1;
-                shortModal.classList.add("open");
-                shortModal.setAttribute("aria-hidden", "false");
-                document.body.style.overflow = "hidden";
+
+                shortsPlaylistEl.querySelectorAll(".alqam-pl-item").forEach((btn, i) => {
+                    btn.classList.toggle("active", i === idx);
+                    btn.setAttribute("aria-current", i === idx ? "true" : "false");
+                });
             }
 
-            function closeShort() {
-                shortModal.classList.remove("open");
-                shortModal.setAttribute("aria-hidden", "true");
-                shortIframe.src = "";
-                document.body.style.overflow = "";
+            function switchTab(which) {
+                const isVid = which === "videos";
+                currentTab = which;
+                tabVideos.classList.toggle("active", isVid);
+                tabVideos.setAttribute("aria-selected", isVid ? "true" : "false");
+                tabShorts.classList.toggle("active", !isVid);
+                tabShorts.setAttribute("aria-selected", !isVid ? "true" : "false");
+                panelVideos.hidden = !isVid;
+                panelShorts.hidden = isVid;
+
+                // Stop playback in the hidden tab & ensure the visible tab has its player loaded
+                if (isVid) {
+                    shortIframe.src = "";
+                    if (videos.length && !mainIframe.src) selectVideo(activeVideoIdx, false);
+                } else {
+                    mainIframe.src = "";
+                    if (shorts.length && !shortIframe.src) selectShort(activeShortIdx, false);
+                }
             }
 
-            shortClose.addEventListener("click", closeShort);
-            shortModal.addEventListener("click", e => { if (e.target === shortModal) closeShort(); });
-            shortPrev.addEventListener("click", () => openShort(activeShortIdx - 1));
-            shortNext.addEventListener("click", () => openShort(activeShortIdx + 1));
-            document.addEventListener("keydown", e => {
-                if (!shortModal.classList.contains("open")) return;
-                if (e.key === "Escape") closeShort();
-                else if (e.key === "ArrowLeft") openShort(isAr ? activeShortIdx + 1 : activeShortIdx - 1);
-                else if (e.key === "ArrowRight") openShort(isAr ? activeShortIdx - 1 : activeShortIdx + 1);
-            });
+            tabVideos.addEventListener("click", () => switchTab("videos"));
+            tabShorts.addEventListener("click", () => switchTab("shorts"));
+            shortPrev.addEventListener("click", () => selectShort(activeShortIdx - 1, true));
+            shortNext.addEventListener("click", () => selectShort(activeShortIdx + 1, true));
 
             try {
                 const res = await fetch("/alqam-data.json");
@@ -292,8 +303,9 @@
                 countVideos.textContent = String(videos.length);
                 countShorts.textContent = String(shorts.length);
                 playlistTotal.textContent = isAr ? `${videos.length} حلقات` : `${videos.length} episodes`;
+                shortsTotal.textContent = isAr ? `${shorts.length} ريلز` : `${shorts.length} shorts`;
 
-                // Render Side Playlist
+                // Render Episodes Side Playlist
                 playlistEl.innerHTML = videos.map((v, i) => `
                     <button type="button" class="alqam-pl-item" data-idx="${i}">
                         <span class="alqam-pl-num">${i + 1}</span>
@@ -311,38 +323,45 @@
                     btn.addEventListener("click", () => {
                         const idx = parseInt(btn.dataset.idx, 10);
                         selectVideo(idx, true);
-                        if (window.innerWidth <= 900) {
+                        if (window.innerWidth <= 960) {
                             document.getElementById("alqam-player-frame").scrollIntoView({ behavior: "smooth", block: "center" });
                         }
                     });
                 });
 
-                // Render Shorts Grid
-                shortsGrid.innerHTML = shorts.map((s, i) => `
-                    <button type="button" class="alqam-short-card" data-sidx="${i}">
-                        <span class="alqam-short-thumb">
-                            <img src="https://i.ytimg.com/vi/${esc(s.id)}/hqdefault.jpg" alt="${esc(s.title)}" loading="lazy">
-                            <span class="alqam-play-badge" aria-hidden="true">
-                                <svg viewBox="0 0 24 24"><polygon points="8,5 20,12 8,19"/></svg>
-                            </span>
+                // Render Shorts Side Playlist (same YouTube-style side list)
+                shortsPlaylistEl.innerHTML = shorts.map((s, i) => `
+                    <button type="button" class="alqam-pl-item" data-sidx="${i}">
+                        <span class="alqam-pl-num">${i + 1}</span>
+                        <span class="alqam-pl-thumb alqam-pl-thumb-short">
+                            <img src="https://i.ytimg.com/vi/${esc(s.id)}/hqdefault.jpg" alt="${esc(s.title)}" loading="lazy" width="60" height="84">
                         </span>
-                        <span class="alqam-short-info">
-                            <span class="alqam-short-title" dir="auto">${esc(s.title)}</span>
-                            <span class="alqam-short-date">${esc(fmtDate(s.published))}</span>
+                        <span class="alqam-pl-info">
+                            <span class="alqam-pl-title" dir="auto">${esc(s.title)}</span>
+                            <span class="alqam-pl-date">${esc(fmtDate(s.published))}</span>
                         </span>
                     </button>
                 `).join("");
 
-                shortsGrid.querySelectorAll(".alqam-short-card").forEach(card => {
-                    card.addEventListener("click", () => openShort(parseInt(card.dataset.sidx, 10)));
+                shortsPlaylistEl.querySelectorAll(".alqam-pl-item").forEach(btn => {
+                    btn.addEventListener("click", () => {
+                        const idx = parseInt(btn.dataset.sidx, 10);
+                        selectShort(idx, true);
+                        if (window.innerWidth <= 960) {
+                            document.getElementById("alqam-short-stage").scrollIntoView({ behavior: "smooth", block: "center" });
+                        }
+                    });
                 });
 
-                // Load initial video (or ?v= param / ?tab=shorts)
+                // Load initial video or requested tab
                 const params = new URLSearchParams(location.search);
                 const reqV = params.get("v");
-                const initIdx = reqV ? Math.max(0, videos.findIndex(v => v.id === reqV)) : 0;
-                if (videos.length) selectVideo(initIdx, false);
-                if (params.get("tab") === "shorts") switchTab("shorts");
+                activeVideoIdx = reqV ? Math.max(0, videos.findIndex(v => v.id === reqV)) : 0;
+                if (params.get("tab") === "shorts") {
+                    switchTab("shorts");
+                } else if (videos.length) {
+                    selectVideo(activeVideoIdx, false);
+                }
             } catch (_) {
                 playlistEl.innerHTML = `<p style="padding:16px;color:var(--ink-gray);">${isAr ? "تعذّر تحميل الحلقات حالياً." : "Unable to load episodes right now."}</p>`;
             }
