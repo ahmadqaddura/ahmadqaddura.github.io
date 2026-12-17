@@ -1,5 +1,30 @@
 [
   {
+    "name": "2026-12-17.webp",
+    "base": "2026-12-17",
+    "slug": "2026-12-17",
+    "date": "2026-12-17",
+    "title": "\"Deep Regret\"",
+    "tags": [
+      "UNPeacekeepers",
+      "Syria",
+      "EditorialCartoon"
+    ],
+    "desc": "A hollow apology is no bandage for the occupation’s crimes.",
+    "image": "cartoons/2026-12-17.webp",
+    "page": "c/2026-12-17.html",
+    "width": 1500,
+    "height": 1061,
+    "title_ar": "\" أسف عميق \"",
+    "tags_ar": [
+      "سوريا",
+      "قوات_حفظ_السلام",
+      "الاحتلال"
+    ],
+    "desc_ar": "اعتذارٌ أجوف لا يضمّد جرائم الاحتلال",
+    "thumb": "thumbs/2026-12-17.webp"
+  },
+  {
     "name": "2026-12-14.webp",
     "base": "2026-12-14",
     "slug": "2026-12-14",
