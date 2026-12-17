@@ -386,105 +386,11 @@
         document.title = out.join(" — ");
     }
 
-    // Language switch in the top corner of the header: "عربي | English".
-    // Both words keep their place on both versions; the current language
-    // is shown in dark ink, the other one is a link to the same page.
-    function addToggle() {
-        var header = document.querySelector("header");
-        if (!header || header.querySelector(".lang-switch")) return;
-        var box = document.createElement("div");
-        box.className = "lang-switch";
-        box.setAttribute("dir", "ltr");
-        box.setAttribute("data-no-i18n", "");
-        box.setAttribute("role", "navigation");
-        box.setAttribute("aria-label", isAr ? "اللغة" : "Language");
-
-        function item(code, label, labelLang) {
-            var current = code === lang;
-            var el = document.createElement(current ? "span" : "a");
-            el.className = "lang-opt lang-opt-" + code + (current ? " is-current" : "");
-            el.setAttribute("lang", labelLang);
-            el.setAttribute("hreflang", labelLang);
-            el.textContent = label;
-            if (current) {
-                el.setAttribute("aria-current", "true");
-            } else {
-                el.href = counterpartUrl(code);
-            }
-            return el;
-        }
-        var sep = document.createElement("span");
-        sep.className = "lang-sep";
-        sep.setAttribute("aria-hidden", "true");
-        box.appendChild(item("ar", "عربي", "ar"));
-        box.appendChild(sep);
-        box.appendChild(item("en", "English", "en"));
-        header.appendChild(box);
-    }
-
     function setLang(next) {
         location.href = counterpartUrl(next);
     }
 
-    function showActiveMenuItem() {
-        var active = document.querySelector(".nav-bar nav a.active");
-        var nav = active && active.parentNode;
-        if (!nav || nav.scrollWidth <= nav.clientWidth) return;
-        var a = active.getBoundingClientRect(), b = nav.getBoundingClientRect();
-        if (a.left < b.left || a.right > b.right) {
-            nav.scrollLeft += (a.left + a.width / 2) - (b.left + b.width / 2);
-        }
-    }
-
-    // Phones: when the menu row is wider than the screen, arrows at its
-    // edges show that more sections are there, and scroll the row
-    function setupMenuArrows() {
-        var nav = document.querySelector(".nav-bar nav");
-        var holder = nav && nav.parentNode;
-        if (!nav || holder.querySelector(".nav-arrow")) return;
-
-        function arrow(side) {
-            var b = document.createElement("button");
-            b.type = "button";
-            b.className = "nav-arrow nav-arrow-" + side;
-            b.setAttribute("data-no-i18n", "");
-            b.setAttribute("aria-label", isAr ? (side === "left" ? "أقسام أخرى إلى اليسار" : "أقسام أخرى إلى اليمين")
-                                              : (side === "left" ? "More sections to the left" : "More sections to the right"));
-            b.innerHTML = side === "left"
-                ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'
-                : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
-            b.addEventListener("click", function () {
-                var step = Math.max(120, nav.clientWidth * 0.6);
-                nav.scrollBy({ left: side === "left" ? -step : step, behavior: "smooth" });
-            });
-            holder.appendChild(b);
-            return b;
-        }
-        var left = arrow("left");
-        var right = arrow("right");
-
-        function update() {
-            var box = nav.getBoundingClientRect();
-            var items = nav.children;
-            var hiddenLeft = false, hiddenRight = false;
-            for (var i = 0; i < items.length; i++) {
-                var r = items[i].getBoundingClientRect();
-                if (r.left < box.left - 1) hiddenLeft = true;
-                if (r.right > box.right + 1) hiddenRight = true;
-            }
-            left.classList.toggle("show", hiddenLeft);
-            right.classList.toggle("show", hiddenRight);
-        }
-        nav.addEventListener("scroll", update, { passive: true });
-        window.addEventListener("resize", update);
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(update);
-        update();
-    }
-
     function start() {
-        addToggle();
-        showActiveMenuItem();
-        setupMenuArrows();
         if (!isAr) return;
         translateTitle();
         translateTree(document.body);
@@ -524,6 +430,7 @@
             var en = MONTH_NUM[num] || num;
             return isAr ? (MONTHS_AR[en] || en) : en;
         },
+        counterpartUrl: counterpartUrl,
         setLang: setLang
     };
 })();
