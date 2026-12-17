@@ -3819,6 +3819,8 @@ html[dir="rtl"] .sl-heading {
 }
 .sl-badge-fw { background: #6E1423; }
 .sl-badge-rb { background: #E01E2B; }
+.sl-badge-alqam { background: #1666D0; padding: 0; overflow: hidden; }
+.sl-badge-alqam img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .sl-text {
     display: flex;
     flex-direction: column;

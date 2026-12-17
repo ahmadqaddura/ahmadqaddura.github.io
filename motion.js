@@ -162,6 +162,8 @@
         const fwSub = "shop.ahmadqaddura.com";
         const rbTitle = "Redbubble";
         const rbSub = isAr ? "ملصقات، أكواب، بوسترات وFan Art" : "Stickers, mugs, posters & Fan Art";
+        const alqamTitle = isAr ? "متجر علقم" : "Alqam Store";
+        const alqamSub = isAr ? "ملصقات، أكواب ومنتجات علقم" : "Alqam merch, stickers & mugs";
         const allText = isAr ? "صفحة المتجر بالموقع ←" : "View Store page →";
         const searchPh = isAr ? "ابحث في الرسومات أو المواضيع..." : "Search cartoons, topics, or tags...";
         const searchAria = isAr ? "بحث في الرسومات" : "Search cartoons";
@@ -207,6 +209,15 @@
                                 '<span class="sl-text">' +
                                     '<span class="sl-title">' + rbTitle + '</span>' +
                                     '<span class="sl-sub">' + rbSub + '</span>' +
+                                '</span>' +
+                            '</a>' +
+                            '<a href="https://www.redbubble.com/people/qaddura" target="_blank" rel="noopener" class="sl-item" role="menuitem">' +
+                                '<span class="sl-badge sl-badge-alqam" aria-hidden="true">' +
+                                    '<img src="/alqam-icon.webp" alt="" width="38" height="38">' +
+                                '</span>' +
+                                '<span class="sl-text">' +
+                                    '<span class="sl-title">' + alqamTitle + '</span>' +
+                                    '<span class="sl-sub">' + alqamSub + '</span>' +
                                 '</span>' +
                             '</a>' +
                             '<div class="sl-foot">' +
