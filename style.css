@@ -4202,6 +4202,61 @@ html[dir="rtl"] .sl-all-link { font-size: 0.96rem; }
         color: var(--accent-red);
         box-shadow: none;
     }
+    .aq-drawer-group {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        margin: 2px 0;
+    }
+    .aq-drawer-group-label {
+        display: flex;
+        align-items: center;
+        padding: 10px 14px 4px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--ink-gray);
+    }
+    .aq-drawer-group-label.active {
+        color: var(--accent-red);
+    }
+    html[dir="rtl"] .aq-drawer-group-label {
+        font-size: 0.96rem;
+        text-transform: none;
+        letter-spacing: 0;
+    }
+    .aq-drawer-sub {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding-inline-start: 14px;
+        margin-inline-start: 14px;
+        border-inline-start: 2px solid rgba(20, 20, 20, 0.10);
+    }
+    .aq-drawer-sub a {
+        padding: 9px 12px;
+        font-size: 0.88rem;
+    }
+    html[dir="rtl"] .aq-drawer-sub a {
+        font-size: 1.06rem;
+    }
+    .aq-drawer-soon {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 9px 12px;
+        border-radius: 10px;
+        font-size: 0.86rem;
+        font-weight: 500;
+        color: #888;
+        cursor: default;
+        user-select: none;
+    }
+    html[dir="rtl"] .aq-drawer-soon {
+        font-size: 1.02rem;
+    }
     .store-launcher-panel {
         width: 274px;
     }
@@ -4212,6 +4267,749 @@ html[dir="rtl"] .sl-all-link { font-size: 0.96rem; }
         height: 34px;
         z-index: 1260;
         animation: none;
+    }
+}
+
+/* =========================================================
+   NAV DROPDOWN (Alqam -> Alqam Arabic / Alqam English)
+   ========================================================= */
+.nav-bar {
+    overflow: visible;
+}
+.nav-dropdown {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+.nav-drop-trigger {
+    appearance: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--ink-gray);
+    border-radius: var(--v2-radius-pill);
+    padding: 6px 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    line-height: 1.4;
+    transition: color 0.22s var(--v2-ease), background-color 0.22s var(--v2-ease), box-shadow 0.22s var(--v2-ease);
+}
+html[dir="rtl"] .nav-drop-trigger {
+    font-size: 1.05rem;
+    text-transform: none;
+    letter-spacing: 0;
+}
+.nav-bar.is-scrolled .nav-drop-trigger:not(.active) {
+    color: #1F1F1F;
+}
+.nav-drop-trigger:hover,
+.nav-dropdown.is-open .nav-drop-trigger:not(.active) {
+    color: var(--ink-black);
+    background-color: rgba(20, 20, 20, 0.07);
+}
+.nav-drop-trigger.active,
+.nav-drop-trigger.active:hover {
+    background-color: var(--ink-black);
+    color: #FAF8F5;
+    box-shadow: 0 2px 8px rgba(20, 20, 20, 0.16);
+}
+.nav-drop-caret {
+    font-size: 0.72em;
+    line-height: 1;
+    transition: transform 0.2s ease;
+}
+.nav-dropdown.is-open .nav-drop-caret {
+    transform: rotate(180deg);
+}
+.nav-drop-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(-6px);
+    min-width: 210px;
+    background: #FFFFFF;
+    border: 1px solid rgba(20, 20, 20, 0.12);
+    border-radius: 14px;
+    padding: 7px;
+    box-shadow: 0 16px 38px rgba(20, 20, 20, 0.16);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s var(--v2-ease), visibility 0.2s;
+    z-index: 1050;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.nav-dropdown.is-open .nav-drop-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+}
+@media (hover: hover) {
+    .nav-dropdown:hover .nav-drop-menu {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateX(-50%) translateY(0);
+    }
+    .nav-dropdown::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        height: 10px;
+    }
+}
+.nav-drop-menu a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0.01em;
+    color: var(--ink-black);
+    text-decoration: none;
+    white-space: nowrap;
+}
+html[dir="rtl"] .nav-drop-menu a {
+    font-size: 1.05rem;
+}
+.nav-drop-menu a:hover {
+    background: #F4EFE6;
+    color: var(--ink-black);
+}
+.nav-drop-menu a.active,
+.nav-drop-menu a.active:hover {
+    background: #F2ECE1;
+    color: var(--accent-red);
+    box-shadow: none;
+}
+.nav-drop-soon {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #888;
+    white-space: nowrap;
+    cursor: default;
+    user-select: none;
+}
+html[dir="rtl"] .nav-drop-soon {
+    font-size: 1rem;
+}
+.nav-soon-badge {
+    font-style: normal;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(20, 20, 20, 0.07);
+    color: #666;
+}
+html[dir="rtl"] .nav-soon-badge {
+    font-size: 0.8rem;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+/* =========================================================
+   ALQAM CHANNEL PAGE (Theater Player + Side Playlist + Shorts)
+   ========================================================= */
+.alqam-section {
+    padding: 36px 0 64px;
+}
+.alqam-hero {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 26px 28px;
+    margin-bottom: 26px;
+    background: #FFFFFF;
+    border: 1px solid var(--v2-border-soft);
+    border-radius: var(--v2-radius-lg);
+    box-shadow: var(--v2-shadow-sm);
+}
+.alqam-hero-main {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.alqam-kicker {
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--accent-red);
+    margin-bottom: 6px;
+}
+html[dir="rtl"] .alqam-kicker {
+    font-size: 0.92rem;
+    text-transform: none;
+    letter-spacing: 0;
+}
+.alqam-title {
+    margin: 0 0 10px;
+}
+.alqam-desc {
+    margin: 0;
+    max-width: 760px;
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--ink-gray);
+    font-family: "Markazi Text", "Noto Naskh Arabic", Georgia, serif;
+    font-size: 1.24rem;
+    text-align: right;
+}
+.alqam-hero-actions {
+    flex: 0 0 auto;
+}
+.alqam-yt-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: #CC0000;
+    color: #FFFFFF;
+    border-color: #CC0000;
+    padding: 11px 20px;
+    border-radius: var(--v2-radius-pill);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 6px 18px rgba(204, 0, 0, 0.22);
+    transition: transform 0.2s var(--v2-ease), background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.alqam-yt-btn:hover {
+    background: #A80000;
+    border-color: #A80000;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(204, 0, 0, 0.30);
+}
+.alqam-yt-btn svg {
+    width: 19px;
+    height: 19px;
+    fill: currentColor;
+    flex-shrink: 0;
+}
+
+/* Mode Tabs (Episodes vs Shorts) */
+.alqam-tabs {
+    display: inline-flex;
+    gap: 8px;
+    padding: 5px;
+    background: #EFE9DD;
+    border: 1px solid rgba(20, 20, 20, 0.08);
+    border-radius: var(--v2-radius-pill);
+    margin-bottom: 24px;
+}
+.alqam-tab {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--ink-gray);
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 9px 18px;
+    border-radius: var(--v2-radius-pill);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+html[dir="rtl"] .alqam-tab {
+    font-size: 1.08rem;
+}
+.alqam-tab:hover {
+    color: var(--ink-black);
+}
+.alqam-tab.active {
+    background: var(--ink-black);
+    color: #FAF8F5;
+    box-shadow: 0 3px 10px rgba(20, 20, 20, 0.16);
+}
+.alqam-tab-count {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(20, 20, 20, 0.09);
+    color: inherit;
+}
+.alqam-tab.active .alqam-tab-count {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+/* Panel 1: YouTube-Style Theater + Side Playlist */
+.alqam-theater {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 22px;
+    align-items: start;
+}
+.alqam-stage-col {
+    background: #FFFFFF;
+    border: 1px solid var(--v2-border-soft);
+    border-radius: var(--v2-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--v2-shadow-md);
+}
+.alqam-player-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #0E0E0E;
+}
+.alqam-player-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+.alqam-now-playing {
+    padding: 18px 22px 20px;
+    border-top: 1px solid rgba(20, 20, 20, 0.07);
+}
+.alqam-now-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+.alqam-now-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(155, 28, 28, 0.10);
+    color: var(--accent-red);
+}
+html[dir="rtl"] .alqam-now-badge {
+    font-size: 0.88rem;
+    text-transform: none;
+    letter-spacing: 0;
+}
+.alqam-now-date {
+    font-size: 0.82rem;
+    color: var(--ink-gray);
+}
+.alqam-now-title {
+    margin: 0 0 12px;
+    font-size: 1.25rem;
+    line-height: 1.45;
+    color: var(--ink-black);
+}
+.alqam-yt-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--accent-red);
+    text-decoration: none;
+}
+.alqam-yt-link:hover {
+    text-decoration: underline;
+}
+
+/* Side Playlist Column */
+.alqam-playlist-col {
+    background: #FFFFFF;
+    border: 1px solid var(--v2-border-soft);
+    border-radius: var(--v2-radius-lg);
+    box-shadow: var(--v2-shadow-sm);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    max-height: 540px;
+}
+.alqam-playlist-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    background: #F6F1E8;
+    border-bottom: 1px solid rgba(20, 20, 20, 0.08);
+}
+.alqam-playlist-head h3 {
+    margin: 0;
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--ink-black);
+}
+html[dir="rtl"] .alqam-playlist-head h3 {
+    font-size: 1.12rem;
+}
+.alqam-playlist-total {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink-gray);
+}
+.alqam-playlist-list {
+    overflow-y: auto;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.alqam-pl-item {
+    appearance: none;
+    width: 100%;
+    text-align: start;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    padding: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: inherit;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+.alqam-pl-item:hover {
+    background: #F6F1E8;
+}
+.alqam-pl-item.active {
+    background: #F2ECE1;
+    border-color: rgba(155, 28, 28, 0.30);
+}
+.alqam-pl-num {
+    flex: 0 0 18px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--ink-gray);
+    text-align: center;
+}
+.alqam-pl-item.active .alqam-pl-num {
+    color: var(--accent-red);
+}
+.alqam-pl-thumb {
+    flex: 0 0 108px;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #141414;
+    display: block;
+}
+.alqam-pl-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.alqam-pl-info {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.alqam-pl-title {
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.38;
+    color: var(--ink-black);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.alqam-pl-date {
+    font-size: 0.74rem;
+    color: var(--ink-gray);
+}
+
+/* Panel 2: Vertical Shorts / Reels Grid */
+.alqam-shorts-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+.alqam-short-card {
+    appearance: none;
+    border: 1px solid var(--v2-border-soft);
+    background: #FFFFFF;
+    border-radius: var(--v2-radius-md);
+    padding: 0;
+    overflow: hidden;
+    cursor: pointer;
+    text-align: start;
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--v2-shadow-sm);
+    transition: transform 0.24s var(--v2-ease), box-shadow 0.24s var(--v2-ease), border-color 0.24s ease;
+}
+.alqam-short-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--v2-shadow-md);
+    border-color: rgba(20, 20, 20, 0.18);
+}
+.alqam-short-thumb {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    background: #141414;
+    overflow: hidden;
+    display: block;
+}
+.alqam-short-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s var(--v2-ease);
+}
+.alqam-short-card:hover .alqam-short-thumb img {
+    transform: scale(1.04);
+}
+.alqam-play-badge {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(20, 20, 20, 0.72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.alqam-short-card:hover .alqam-play-badge {
+    background: #CC0000;
+    transform: translate(-50%, -50%) scale(1.08);
+}
+.alqam-play-badge svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+}
+.alqam-short-info {
+    padding: 12px 13px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.alqam-short-title {
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--ink-black);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.alqam-short-date {
+    font-size: 0.74rem;
+    color: var(--ink-gray);
+}
+
+/* Shorts Vertical Modal Player */
+.alqam-short-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2100;
+    background: rgba(14, 14, 14, 0.76);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.22s ease, visibility 0.22s;
+}
+.alqam-short-modal.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+.alqam-short-dialog {
+    width: min(410px, 100%);
+    max-height: 94vh;
+    background: #141414;
+    color: #FAF8F5;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+}
+.alqam-short-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+.alqam-short-modal-title {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: #FFFFFF;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.alqam-short-close {
+    appearance: none;
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.18s ease;
+}
+.alqam-short-close:hover {
+    background: rgba(255, 255, 255, 0.22);
+}
+.alqam-short-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    max-height: 70vh;
+    background: #000000;
+}
+.alqam-short-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+.alqam-short-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+}
+.alqam-short-foot .alqam-yt-link {
+    color: #FFD7D7;
+    font-size: 0.8rem;
+}
+.alqam-short-nav {
+    appearance: none;
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background-color 0.18s ease;
+}
+.alqam-short-nav:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.22);
+}
+.alqam-short-nav:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+@media (max-width: 960px) {
+    .alqam-theater {
+        grid-template-columns: 1fr;
+    }
+    .alqam-playlist-col {
+        max-height: 420px;
+    }
+    .alqam-shorts-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+@media (max-width: 760px) {
+    .alqam-section {
+        padding: 22px 0 48px;
+    }
+    .alqam-hero {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 18px;
+        gap: 16px;
+    }
+    .alqam-desc {
+        font-size: 1.14rem;
+    }
+    .alqam-yt-btn {
+        justify-content: center;
+        width: 100%;
+    }
+    .alqam-tabs {
+        display: flex;
+        width: 100%;
+    }
+    .alqam-tab {
+        flex: 1 1 0;
+        justify-content: center;
+        padding: 9px 10px;
+        font-size: 0.82rem;
+        white-space: nowrap;
+        gap: 6px;
+    }
+    html[dir="rtl"] .alqam-tab {
+        font-size: 0.9rem;
+    }
+    .alqam-now-playing {
+        padding: 14px 16px 16px;
+    }
+    .alqam-now-title {
+        font-size: 1.08rem;
+    }
+    .alqam-shorts-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+    .alqam-short-info {
+        padding: 10px 10px 12px;
+    }
+    .alqam-short-title {
+        font-size: 0.82rem;
     }
 }
 

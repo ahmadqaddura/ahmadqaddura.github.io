@@ -484,9 +484,9 @@ def render_cartoon_page(items, idx: int, lang: str = "en") -> str:
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="/i18n.js?v=20261217-v3"></script>
+    <script src="/i18n.js?v=20261217-v4"></script>
     <script src="/analytics.js" defer></script>
-    <script src="/motion.js?v=20261217-v3b" defer></script>
+    <script src="/motion.js?v=20261217-v4" defer></script>
     <title>{title_esc} — Ahmad Qaddura</title>{title_ar_meta}
     <meta name="description" content="{desc_meta_esc}">
     <link rel="canonical" href="{canonical}">
@@ -514,7 +514,7 @@ def render_cartoon_page(items, idx: int, lang: str = "en") -> str:
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Markazi+Text:wght@600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=20261217-v3b">
+    <link rel="stylesheet" href="/style.css?v=20261217-v4">
 </head>
 <body>
     <header>
@@ -529,6 +529,13 @@ def render_cartoon_page(items, idx: int, lang: str = "en") -> str:
                 <a href="../index.html">Home</a>
                 <a href="../gallery.html" class="active">Gallery</a>
                 <a href="../projects.html">Press &amp; Projects</a>
+                <div class="nav-dropdown">
+                    <button type="button" class="nav-drop-trigger" aria-expanded="false" aria-haspopup="true">Alqam <span class="nav-drop-caret" aria-hidden="true">&#9662;</span></button>
+                    <div class="nav-drop-menu" role="menu">
+                        <a href="../alqam-arabic.html" role="menuitem">Alqam Arabic</a>
+                        <span class="nav-drop-soon" role="menuitem" aria-disabled="true">Alqam English <em class="nav-soon-badge">Soon</em></span>
+                    </div>
+                </div>
                 <a href="../store.html">Store</a>
                 <a href="../about.html">About &amp; Contact</a>
             </nav>
@@ -993,9 +1000,9 @@ def render_project_page(projects, idx: int, lang: str = "en") -> str:
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="/i18n.js?v=20261217-v3"></script>
+    <script src="/i18n.js?v=20261217-v4"></script>
     <script src="/analytics.js" defer></script>
-    <script src="/motion.js?v=20261217-v3b" defer></script>
+    <script src="/motion.js?v=20261217-v4" defer></script>
     <title>{title_esc} — Ahmad Qaddura</title>
     <meta name="description" content="{desc_meta_esc}">
     <link rel="canonical" href="{canonical}">
@@ -1023,7 +1030,7 @@ def render_project_page(projects, idx: int, lang: str = "en") -> str:
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Markazi+Text:wght@600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=20261217-v3b">
+    <link rel="stylesheet" href="/style.css?v=20261217-v4">
 </head>
 <body>
     <header>
@@ -1038,6 +1045,13 @@ def render_project_page(projects, idx: int, lang: str = "en") -> str:
                 <a href="../index.html">Home</a>
                 <a href="../gallery.html">Gallery</a>
                 <a href="../projects.html" class="active">Press &amp; Projects</a>
+                <div class="nav-dropdown">
+                    <button type="button" class="nav-drop-trigger" aria-expanded="false" aria-haspopup="true">Alqam <span class="nav-drop-caret" aria-hidden="true">&#9662;</span></button>
+                    <div class="nav-drop-menu" role="menu">
+                        <a href="../alqam-arabic.html" role="menuitem">Alqam Arabic</a>
+                        <span class="nav-drop-soon" role="menuitem" aria-disabled="true">Alqam English <em class="nav-soon-badge">Soon</em></span>
+                    </div>
+                </div>
                 <a href="../store.html">Store</a>
                 <a href="../about.html">About &amp; Contact</a>
             </nav>
@@ -1266,6 +1280,7 @@ def write_sitemap(items, projects):
         (f"{SITE_URL}/", None, "weekly", "1.0"),
         (f"{SITE_URL}/gallery.html", None, "weekly", "0.9"),
         (f"{SITE_URL}/projects.html", None, "weekly", "0.85"),
+        (f"{SITE_URL}/alqam-arabic.html", None, "weekly", "0.85"),
         (f"{SITE_URL}/store.html", None, "monthly", "0.8"),
         (f"{SITE_URL}/about.html", None, "monthly", "0.8"),
     ]
@@ -1303,6 +1318,7 @@ AR_PAGES = {
     "index.html": "الموقع الرسمي ومعرض رسوم الكاريكاتير الصحفي لأحمد قدورة، رسام كاريكاتير فلسطيني سويدي مقيم في غوتنبرغ. رسوم سياسية وترخيص صحفي ومتجر رسمي.",
     "gallery.html": "المعرض الكامل لرسوم الكاريكاتير الصحفي والسياسي لأحمد قدورة: فلسطين وسوريا والسويد وقضايا العالم.",
     "projects.html": "الصحافة والكتب والمشاريع: منشورات ومشاركات رسام الكاريكاتير أحمد قدورة.",
+    "alqam-arabic.html": "شاهد حلقات قناة علقم بالعربية، أفلام الكوميديا السوداء الصامتة، والريلز القصيرة لأحمد قدورة.",
     "store.html": "تسوّق رسوم أحمد قدورة مطبوعة على الملابس والأكواب والملصقات، واحصل على تراخيص النشر للصحف والكتب والمؤسسات.",
     "about.html": "السيرة الذاتية والمنشورات والكتب ووسائل التواصل مع رسام الكاريكاتير الفلسطيني السويدي أحمد قدورة.",
     "cartoon.html": "",
@@ -1422,7 +1438,7 @@ def arabize(doc: str, en_url: str, ar_url: str, title: str = None, description: 
         doc = set_meta(doc, "name", "twitter:description", description)
     if 'property="og:locale"' not in doc:
         doc = re.sub(r'(<meta property="og:type"[^>]*>)', r'\1\n    <meta property="og:locale" content="ar_AR">', doc, count=1)
-    doc = doc.replace('<link rel="stylesheet" href="/style.css?v=20261217-v3b', AR_FONTS + '\n    <link rel="stylesheet" href="/style.css?v=20261217-v3b', 1)
+    doc = doc.replace('<link rel="stylesheet" href="/style.css?v=20261217-v4', AR_FONTS + '\n    <link rel="stylesheet" href="/style.css?v=20261217-v4', 1)
     return translate_static_html(doc)
 
 

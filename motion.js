@@ -301,9 +301,32 @@
             }
         });
 
-        // B) Mobile-only Hamburger button in <header> + Slide-Out Drawer
+        // B) Desktop Nav Dropdowns (e.g., Alqam -> Alqam Arabic / Alqam English)
+        const navDropdowns = Array.from(document.querySelectorAll(".nav-bar .nav-dropdown"));
+        function closeAllNavDropdowns(except) {
+            navDropdowns.forEach(function (dd) {
+                if (dd === except) return;
+                dd.classList.remove("is-open");
+                const trig = dd.querySelector(".nav-drop-trigger");
+                if (trig) trig.setAttribute("aria-expanded", "false");
+            });
+        }
+        navDropdowns.forEach(function (dd) {
+            const trig = dd.querySelector(".nav-drop-trigger");
+            if (!trig) return;
+            trig.addEventListener("click", function (e) {
+                e.stopPropagation();
+                const next = !dd.classList.contains("is-open");
+                closeAllNavDropdowns(dd);
+                dd.classList.toggle("is-open", next);
+                trig.setAttribute("aria-expanded", next ? "true" : "false");
+            });
+        });
+
+        // C) Mobile-only Hamburger button in <header> + Slide-Out Drawer
         const headerContainer = header.querySelector(".container");
-        const navLinks = Array.from(document.querySelectorAll(".nav-bar nav a"));
+        const navEl = document.querySelector(".nav-bar nav");
+        const navChildren = navEl ? Array.from(navEl.children) : [];
         let drawerBackdrop = null;
         let menuBtn = null;
 
@@ -315,7 +338,7 @@
             document.body.style.overflow = open ? "hidden" : "";
         }
 
-        if (headerContainer && navLinks.length) {
+        if (headerContainer && navChildren.length) {
             menuBtn = document.createElement("button");
             menuBtn.type = "button";
             menuBtn.className = "aq-mob-menu-btn";
@@ -355,12 +378,48 @@
 
             const drawerNav = document.createElement("nav");
             drawerNav.className = "aq-drawer-nav";
-            navLinks.forEach(function (orig) {
-                const a = document.createElement("a");
-                a.href = orig.getAttribute("href");
-                a.textContent = orig.textContent;
-                if (orig.classList.contains("active")) a.className = "active";
-                drawerNav.appendChild(a);
+            navChildren.forEach(function (child) {
+                if (child.tagName === "A") {
+                    const a = document.createElement("a");
+                    a.href = child.getAttribute("href");
+                    a.textContent = child.textContent;
+                    if (child.classList.contains("active")) a.className = "active";
+                    drawerNav.appendChild(a);
+                } else if (child.classList.contains("nav-dropdown")) {
+                    const group = document.createElement("div");
+                    group.className = "aq-drawer-group";
+
+                    const trig = child.querySelector(".nav-drop-trigger");
+                    const label = document.createElement("div");
+                    label.className = "aq-drawer-group-label" + (trig && trig.classList.contains("active") ? " active" : "");
+                    if (trig) {
+                        const clone = trig.cloneNode(true);
+                        clone.querySelectorAll(".nav-drop-caret").forEach(function (c) { c.remove(); });
+                        label.textContent = clone.textContent.trim();
+                    }
+                    group.appendChild(label);
+
+                    const sub = document.createElement("div");
+                    sub.className = "aq-drawer-sub";
+                    const menu = child.querySelector(".nav-drop-menu");
+                    if (menu) {
+                        Array.from(menu.children).forEach(function (item) {
+                            if (item.tagName === "A") {
+                                const sa = document.createElement("a");
+                                sa.href = item.getAttribute("href");
+                                sa.textContent = item.textContent;
+                                if (item.classList.contains("active")) sa.className = "active";
+                                sub.appendChild(sa);
+                            } else {
+                                const sp = item.cloneNode(true);
+                                sp.className = "aq-drawer-soon";
+                                sub.appendChild(sp);
+                            }
+                        });
+                    }
+                    group.appendChild(sub);
+                    drawerNav.appendChild(group);
+                }
             });
 
             drawer.appendChild(drawerTop);
@@ -372,6 +431,7 @@
                 e.stopPropagation();
                 setShopOpen(false);
                 setSearchOpen(false);
+                closeAllNavDropdowns(null);
                 setDrawerOpen(true);
             });
             drawerTop.querySelector("#aq-drawer-close").addEventListener("click", function () {
@@ -389,6 +449,13 @@
             if (searchBox.classList.contains("is-open") && !searchBox.contains(e.target)) {
                 setSearchOpen(false);
             }
+            navDropdowns.forEach(function (dd) {
+                if (dd.classList.contains("is-open") && !dd.contains(e.target)) {
+                    dd.classList.remove("is-open");
+                    const trig = dd.querySelector(".nav-drop-trigger");
+                    if (trig) trig.setAttribute("aria-expanded", "false");
+                }
+            });
         });
 
         document.addEventListener("keydown", function (e) {
@@ -396,6 +463,7 @@
                 if (slWrap.classList.contains("is-open")) { setShopOpen(false); slBtn.focus(); }
                 if (searchBox.classList.contains("is-open")) { setSearchOpen(false); searchToggle.focus(); }
                 if (drawerBackdrop && drawerBackdrop.classList.contains("is-open")) { setDrawerOpen(false); menuBtn.focus(); }
+                closeAllNavDropdowns(null);
             }
         });
     }
