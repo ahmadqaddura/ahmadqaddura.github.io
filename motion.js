@@ -162,8 +162,9 @@
         const rbTitle = "Redbubble";
         const rbSub = isAr ? "ملصقات، أكواب، بوسترات وFan Art" : "Stickers, mugs, posters & Fan Art";
         const allText = isAr ? "صفحة المتجر بالموقع ←" : "View Store page →";
-        const searchPh = isAr ? "ابحث في الرسومات..." : "Search cartoons...";
+        const searchPh = isAr ? "ابحث في الرسومات أو المواضيع..." : "Search cartoons, topics, or tags...";
         const searchAria = isAr ? "بحث في الرسومات" : "Search cartoons";
+        const searchCloseAria = isAr ? "إغلاق البحث" : "Close search";
         const shopAria = isAr ? "فتح قائمة المتاجر" : "Open stores menu";
         const aboutAria = isAr ? "عن أحمد قدورة والتواصل" : "About Ahmad Qaddura & Contact";
         const menuAria = isAr ? "فتح القائمة" : "Open navigation menu";
@@ -219,7 +220,11 @@
                             '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>' +
                         '</button>' +
                         '<form class="aq-search-form" id="aq-search-form" role="search">' +
+                            '<svg class="aq-search-pill-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>' +
                             '<input type="search" id="aq-search-input" class="aq-search-input" placeholder="' + searchPh + '" aria-label="' + searchAria + '" dir="' + (isAr ? 'rtl' : 'ltr') + '">' +
+                            '<button type="button" class="aq-search-close" id="aq-search-close" aria-label="' + searchCloseAria + '">' +
+                                '<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>' +
+                            '</button>' +
                         '</form>' +
                     '</div>' +
                     '<a href="' + otherHref + '" class="aq-tb-lang aq-tb-lang-' + otherCode + '" lang="' + otherCode + '" hreflang="' + otherCode + '">' + otherLabel + '</a>' +
@@ -242,14 +247,16 @@
             slPanel.setAttribute("aria-hidden", open ? "false" : "true");
         }
 
-        // Search toggle + submit
+        // Inline Search toggle + close + submit
         const searchBox = bar.querySelector("#aq-search-box");
         const searchToggle = bar.querySelector("#aq-search-toggle");
         const searchForm = bar.querySelector("#aq-search-form");
         const searchInput = bar.querySelector("#aq-search-input");
+        const searchClose = bar.querySelector("#aq-search-close");
 
         function setSearchOpen(open) {
             searchBox.classList.toggle("is-open", open);
+            bar.classList.toggle("search-active", open);
             searchToggle.setAttribute("aria-expanded", open ? "true" : "false");
             if (open) {
                 setShopOpen(false);
@@ -266,7 +273,14 @@
 
         searchToggle.addEventListener("click", function (e) {
             e.stopPropagation();
-            setSearchOpen(!searchBox.classList.contains("is-open"));
+            setSearchOpen(true);
+        });
+
+        searchClose.addEventListener("click", function (e) {
+            e.stopPropagation();
+            searchInput.value = "";
+            setSearchOpen(false);
+            searchToggle.focus();
         });
 
         searchForm.addEventListener("submit", function (e) {
