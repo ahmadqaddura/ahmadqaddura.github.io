@@ -93,6 +93,13 @@
         "Watch on YouTube →": "شاهد على يوتيوب ←",
         "All Episodes": "قائمة الحلقات",
         "All Shorts & Reels": "قائمة الشورتس والريلز",
+        "Alqam — Animated Series": "علقم — سلسلة الرسوم المتحركة",
+        "Original animated stories, short reels & dark comedy on YouTube": "حلقات رسوم متحركة أصلية، ريلز قصيرة وكوميديا سوداء على يوتيوب",
+        "Arabic YouTube Channel": "قناة يوتيوب بالعربية",
+        "English YouTube Channel": "قناة يوتيوب بالإنجليزية",
+        "Animated stories, short reels with good values & dark comedy in Arabic.": "حلقات رسوم متحركة، ريلز قصيرة بقيم نبيلة وكوميديا سوداء بالعربية.",
+        "Animated stories, short reels with good values & dark comedy in English.": "حلقات رسوم متحركة، ريلز قصيرة بقيم نبيلة وكوميديا سوداء بالإنجليزية.",
+        "Watch Episodes & Reels →": "شاهد الحلقات والريلز ←",
         "Store": "المتجر",
         "About & Contact": "عني والتواصل",
 

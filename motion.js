@@ -31,6 +31,7 @@
     // 2. Smooth editorial scroll-reveal for cards & media (including dynamically rendered grids)
     const REVEAL_SELECTOR = [
         ".art-card",
+        ".alqam-home-card",
         ".rb-card",
         ".shop-card",
         ".collection-card",
