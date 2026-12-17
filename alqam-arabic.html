@@ -149,7 +149,7 @@
                             </div>
                             <h3 class="alqam-now-title" id="alqam-short-title" dir="auto"></h3>
                             <div class="alqam-short-controls">
-                                <a href="https://www.youtube.com/@Alqam-Arabic/shorts" target="_blank" rel="noopener" class="alqam-yt-link" id="alqam-short-yt">Watch on YouTube &rarr;</a>
+                                <a href="https://www.youtube.com/@Alqam-Arabic" target="_blank" rel="noopener" class="alqam-yt-link" id="alqam-short-yt">Watch on YouTube &rarr;</a>
                                 <div class="alqam-short-pager" data-no-i18n>
                                     <button type="button" class="alqam-pager-btn" id="alqam-short-prev">&larr; Previous</button>
                                     <button type="button" class="alqam-pager-btn" id="alqam-short-next">Next &rarr;</button>
@@ -203,14 +203,12 @@
             const mainIframe = document.getElementById("alqam-main-iframe");
             const nowTitle = document.getElementById("alqam-now-title");
             const nowDate = document.getElementById("alqam-now-date");
-            const ytWatch = document.getElementById("alqam-yt-watch");
             const playlistEl = document.getElementById("alqam-playlist-list");
             const playlistTotal = document.getElementById("alqam-playlist-total");
 
             const shortIframe = document.getElementById("alqam-short-iframe");
             const shortTitleEl = document.getElementById("alqam-short-title");
             const shortDateEl = document.getElementById("alqam-short-date");
-            const shortYtEl = document.getElementById("alqam-short-yt");
             const shortPrev = document.getElementById("alqam-short-prev");
             const shortNext = document.getElementById("alqam-short-next");
             const shortsPlaylistEl = document.getElementById("alqam-shorts-playlist");
@@ -250,7 +248,6 @@
                 mainIframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?rel=0&modestbranding=1${ap}`;
                 nowTitle.textContent = v.title;
                 nowDate.textContent = fmtDate(v.published);
-                ytWatch.href = `https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}`;
 
                 playlistEl.querySelectorAll(".alqam-pl-item").forEach((btn, i) => {
                     btn.classList.toggle("active", i === idx);
@@ -266,7 +263,6 @@
                 shortIframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(s.id)}?rel=0&modestbranding=1${ap}`;
                 shortTitleEl.textContent = s.title;
                 shortDateEl.textContent = fmtDate(s.published);
-                shortYtEl.href = `https://www.youtube.com/shorts/${encodeURIComponent(s.id)}`;
                 shortPrev.disabled = idx === 0;
                 shortNext.disabled = idx === shorts.length - 1;
 
